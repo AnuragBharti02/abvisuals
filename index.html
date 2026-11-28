@@ -377,6 +377,11 @@ body.cc .brief button,body.cc .brief a{cursor:pointer!important}
 .rm-done[hidden]{display:none}
 body.cc .rm,body.cc .rm *{cursor:auto!important}
 body.cc .rm button{cursor:pointer!important}
+
+/* performance: no backdrop blur over the animated starfield */
+#hello,.photo .file,.brief,.rev,.rm{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#hello{background:rgba(18,18,20,.9)}.brief{background:rgba(18,18,20,.95)}.rev{background:rgba(18,18,20,.93)}.rm{background:rgba(6,6,8,.86)}
+#space{will-change:auto}
 @media (prefers-reduced-motion:reduce){#render{display:none}}
 </style>
 </head>
@@ -854,16 +859,27 @@ $('stage').addEventListener('pointermove', e => {
 $('stage').addEventListener('click', () => { if (hovered) openWork(hovered.w); });
 
 /* ---------- loop ---------- */
+let lastP = -1, heroH = 0;
+const measureHero = () => { heroH = $('track').offsetHeight; };
+addEventListener('resize', measureHero); measureHero();
 function loop() {
+  requestAnimationFrame(loop);
+  if (scrollY > heroH + 40) {            // hero is off screen: no WebGL work, no video decoding
+    for (const c of cards) if (c.v && !c.v.paused) c.v.pause();
+    lastP = -1; return;
+  }
   p += (target - p) * .09;
   if (Math.abs(target - p) < .00005) p = target;
+  let playing = false;
   for (const c of cards) {
     if (!c.v) continue;
     if (c.mesh.visible && c.v.paused) c.v.play().catch(() => {});
     else if (!c.mesh.visible && !c.v.paused) c.v.pause();
+    if (c.mesh.visible && !c.v.paused) playing = true;
   }
+  if (p === lastP && !playing) return;   // nothing moved and no video frame to show
+  lastP = p;
   render();
-  requestAnimationFrame(loop);
 }
 loop();
 </script>
@@ -949,12 +965,12 @@ loop();
     const rnd = (a, b) => a + Math.random() * (b - a);
     let W = 0, H = 0, stars = [], rocks = [], shoot = null, nextShoot = performance.now() + 3500, last = performance.now();
     function size() {
-      const D = Math.min(devicePixelRatio || 1, 2);
+      const D = Math.min(devicePixelRatio || 1, 1.5);
       const changed = Math.abs(innerWidth - W) > 40 || !stars.length;
       W = innerWidth; H = innerHeight;
       space.width = W * D; space.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
       if (!changed) return;
-      stars = Array.from({length: Math.round(W * H / 2100)}, () => {
+      stars = Array.from({length: Math.min(420, Math.round(W * H / 3200))}, () => {
         const z = Math.random() ** 1.7, c = Math.random();
         return {x: Math.random() * W, y: Math.random() * H, z, r: .35 + z * 1.3, a: .25 + Math.random() * .6,
                 tw: rnd(.5, 2.2), ph: Math.random() * 6.28, c: c < .12 ? '255,224,165' : c < .28 ? '200,218,255' : '255,255,255'};
@@ -968,8 +984,11 @@ loop();
       });
     }
     const wrap = (v, m, pad) => ((v + pad) % (m + 2 * pad) + (m + 2 * pad)) % (m + 2 * pad) - pad;
+    let lastDraw = 0;
     function frame(t) {
-      const dt = Math.min(.05, (t - last) / 1000); last = t;
+      if (!still && t - lastDraw < 32) { requestAnimationFrame(frame); return; }   // ~30 fps is plenty for drifting stars
+      lastDraw = t;
+      const dt = Math.min(.08, (t - last) / 1000); last = t;
       const sun = window.__sun, sy = scrollY;
       ctx.clearRect(0, 0, W, H);
       for (const st of stars) {
