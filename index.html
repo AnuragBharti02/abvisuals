@@ -27,7 +27,7 @@ a{color:inherit}
 .mono{font-family:'IBM Plex Mono',monospace}
 
 /* ---------- hero ---------- */
-#track{height:900vh}
+#track{height:740vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .hl{position:absolute;left:0;right:0;font-weight:400;font-size:clamp(40px,6.7vw,130px);line-height:1;letter-spacing:-.055em;white-space:nowrap;text-align:center;will-change:transform}
 #l1{top:calc(50% - .98em)}
@@ -720,7 +720,8 @@ function grid(gi) {
 
 /* ---------- scroll ---------- */
 let target = 0, p = 0;
-const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.offsetHeight - innerHeight)); };
+const P_END = .8;  // hero ends right after the grid lands; 740vh track keeps the ribbon's original scroll speed
+const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.offsetHeight - innerHeight)) * P_END; };
 addEventListener('scroll', readScroll, {passive:true}); readScroll();
 
 /* ---------- pose ---------- */
@@ -760,7 +761,7 @@ function render() {
   $('cap').style.opacity = capA; $('cap').style.transform = `translate(-50%,calc(-50% + ${rise * 34}vh))`;
   const intro = 1 - span(pp, 0, .05);
   for (const id of ['hint', 'cross', 'glow']) $(id).style.opacity = intro;
-  $('rule').style.transform = `scaleX(${ease(span(pp, .72, .86))})`;
+  $('rule').style.transform = `scaleX(${ease(span(pp, .7, .78))})`;
   const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + TOTAL, pr);
   for (const c of cards) {
     const s = head - c.off - c.cw / 2, end = PATH_L - c.cw;
@@ -781,7 +782,7 @@ const nameEl = $('name');
 let hovered = null;
 $('stage').addEventListener('pointermove', e => {
   let hit = null;
-  if (p > .86) {
+  if (p > .75) {
     const nx = (e.clientX / W - .5), ny = (.5 - e.clientY / H);
     for (const c of cards) { const g = c.rect; if (!g) continue; const x = nx * g.vw, y = ny * g.vh; if (Math.abs(x - g.x) < g.w / 2 && Math.abs(y - g.y) < g.h / 2) hit = c; }
   }
