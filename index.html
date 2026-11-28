@@ -214,31 +214,26 @@ body.cc #lb,body.cc #lb *{cursor:auto!important}
 .links a.pri{background:linear-gradient(90deg,#ffffff,var(--yellow));border-color:transparent;color:#0a0a0b}
 .links a.pri:hover{background:var(--yellow);border-color:var(--yellow);color:#0a0a0b}
 
-/* torch: white-yellow light that follows the cursor (drifts on touch screens) */
-#torch{position:fixed;left:0;top:0;width:440px;height:440px;pointer-events:none;z-index:8;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,253,242,.62),rgba(255,236,150,.42) 18%,rgba(255,216,77,.22) 40%,rgba(255,216,77,.07) 66%,rgba(255,216,77,0));
-  mix-blend-mode:screen;opacity:0;transition:opacity .5s;will-change:transform}
-#torch.on{opacity:1}
-@media (max-width:760px){#torch{width:320px;height:320px}}
 
 /* hero headline: bold display font; caption moved below the headline, larger */
 :root{--hs:clamp(34px,5.6vw,112px)}
 .hl{font-family:'Unbounded','Inter Tight',system-ui,sans-serif;font-weight:800;font-size:var(--hs);letter-spacing:-.04em}
 #cap{top:calc(50% - var(--hs) * .98 - 34px);width:min(30em,86vw);font-size:clamp(12.5px,1.05vw,17px);font-weight:500;letter-spacing:.07em;line-height:1.45;color:var(--ink)}
 
-/* universe: starfield canvas behind everything; the sun replaces the torch */
+/* universe: starfield canvas behind everything */
 #space{position:fixed;inset:0;z-index:-1;pointer-events:none;display:block}
 body,.stage,.sec{background:transparent}
-#torch{width:520px;height:520px;background:radial-gradient(closest-side,rgba(255,244,205,.5),rgba(255,214,100,.28) 20%,rgba(255,186,60,.12) 44%,rgba(255,160,40,.04) 70%,rgba(255,150,30,0));transition:opacity .4s}
-#torch .rays{position:absolute;inset:14%;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,140,.13) 0 3deg,rgba(255,226,140,0) 3deg 13deg);
-  -webkit-mask-image:radial-gradient(closest-side,#000 18%,transparent 78%);mask-image:radial-gradient(closest-side,#000 18%,transparent 78%);animation:sunspin 80s linear infinite}
-#torch .core{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;
-  background:radial-gradient(circle,#fffef7 0 34%,#fff0a8 50%,rgba(255,205,80,.75) 66%,rgba(255,180,50,0) 100%);animation:sunpulse 4s ease-in-out infinite}
-#torch.dim{opacity:.28}
-@keyframes sunspin{to{transform:rotate(360deg)}}
-@keyframes sunpulse{50%{transform:scale(1.08)}}
-#cur:not(.link):not(.play):not(.razor){opacity:0}
-@media (max-width:760px){#torch{width:360px;height:360px}#torch .core{width:52px;height:52px;margin:-26px 0 0 -26px}}
+
+/* greeting pill at the top of the site */
+#hello{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;
+  padding:12px 22px;border:1px solid rgba(255,216,77,.35);border-radius:99px;background:rgba(18,18,20,.6);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:clamp(14px,1.2vw,18px);line-height:1.35;color:var(--ink);
+  white-space:nowrap;max-width:94vw;transition:opacity .35s;box-shadow:0 0 40px rgba(255,216,77,.10)}
+#hello b{font-weight:600;color:#fff3c4}
+#hello .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(123,216,143,.2)}
+#hello .dot.off{background:var(--mango);box-shadow:0 0 0 4px rgba(255,159,67,.2)}
+.bot p{visibility:hidden}
+@media (max-width:760px){#hello{top:66px;white-space:normal;text-align:left;font-size:13.5px;padding:10px 16px;width:max-content}}
 @media (prefers-reduced-motion:reduce){#render{display:none}}
 </style>
 </head>
@@ -257,6 +252,7 @@ body,.stage,.sec{background:transparent}
     <div id="rule"></div>
     <canvas id="gl"></canvas>
     <a id="hint" href="#contact">START A PROJECT &nbsp;→</a>
+    <div id="hello" aria-live="polite"><i class="dot"></i><span data-greet>Hello! I'm online in Gurugram, India.</span></div>
     <header class="top">
       <a class="logo" href="#top">ANURAG BHARTI</a>
       <nav class="acts"><a class="talk" href="https://wa.me/919643961177" target="_blank" rel="noopener"><i></i>LET'S TALK</a><button id="menuBtn" type="button">MENU<b></b></button></nav>
@@ -346,7 +342,6 @@ body,.stage,.sec{background:transparent}
   <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
 </div>
 <div id="tl" aria-hidden="true"><span id="tc">00:00:00:00</span><div id="trk"><i id="ph"></i></div></div>
-<div id="torch" aria-hidden="true"><i class="rays"></i><i class="core"></i></div>
 <div id="cur" aria-hidden="true"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0a0a0b"/></svg><svg class="ir" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6L20 20M8.6 15.4L20 4"/></svg></div>
 <div id="lb" aria-hidden="true"><button class="x" type="button" id="lbX">CLOSE</button><div id="lbBody"></div></div>
 
@@ -652,6 +647,14 @@ loop();
     const mid = scrollY + innerHeight / 2;
     clips.forEach(([a, el]) => a.classList.toggle('on', !!el && mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight));
   }
+  const hello = $('hello'), track = $('track');
+  const fadeHello = () => {
+    if (!hello || !track) return;
+    const f = scrollY / Math.max(1, track.offsetHeight - innerHeight);
+    const o = 1 - Math.min(1, Math.max(0, (f - .1) / .06));
+    hello.style.opacity = o; hello.style.visibility = o < .02 ? 'hidden' : '';
+  };
+  addEventListener('scroll', fadeHello, {passive:true}); fadeHello();
   addEventListener('scroll', update, {passive:true});
   addEventListener('resize', () => { layout(); update(); });
   addEventListener('load', () => { layout(); update(); });
@@ -668,35 +671,16 @@ loop();
     const status = online ? "and I'm online." : "so I'm asleep, but I'll reply first thing.";
     const india = /Kolkata|Calcutta/.test(tz);
     const city = /\//.test(tz) && !/^Etc\//.test(tz) ? tz.split('/').pop().replace(/_/g, ' ') : '';
-    const text = india ? `${part}! It's ${gTime} here in Gurugram too, ${status}`
-                       : `${part}${city ? ', ' + city : ''}. It's ${gTime} here in Gurugram, ${status}`;
-    document.querySelectorAll('[data-greet]').forEach(el => el.textContent = text);
-    document.querySelectorAll('.greet .dot').forEach(d => d.classList.toggle('off', !online));
+    const head = india ? `${part}!` : `${part}${city ? ', ' + city : ''}.`;
+    const rest = india ? ` It's ${gTime} here in Gurugram too, ${status}` : ` It's ${gTime} here in Gurugram, ${status}`;
+    document.querySelectorAll('[data-greet]').forEach(el => {
+      const b = document.createElement('b'); b.textContent = head;
+      el.replaceChildren(b, document.createTextNode(rest));
+    });
+    document.querySelectorAll('.dot').forEach(d => d.classList.toggle('off', !online));
   }
   greet(); setInterval(greet, 30000);
 
-  /* torch light: follows the cursor; drifts slowly on touch screens */
-  const torch = $('torch');
-  if (torch) {
-    const fine = matchMedia('(pointer: fine)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let tx = innerWidth / 2, ty = innerHeight * .4, gx = tx, gy = ty, seenMouse = false;
-    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = e.clientX; ty = e.clientY; seenMouse = true; } }, {passive:true});
-    document.addEventListener('mouseleave', () => { if (fine) torch.classList.remove('on'); });
-    document.addEventListener('mouseenter', () => torch.classList.add('on'));
-    if (!still) torch.classList.add('on');
-    (function glow(t) {
-      if (!seenMouse) {                     // touch screens and before the first mouse move: a slow drifting light
-        tx = innerWidth * (.5 + .34 * Math.sin(t * .00035));
-        ty = innerHeight * (.45 + .28 * Math.cos(t * .00027));
-      }
-      gx += (tx - gx) * (seenMouse ? .2 : .05); gy += (ty - gy) * (seenMouse ? .2 : .05);
-      window.__sun = {x:gx, y:gy};
-      const w = torch.offsetWidth / 2;
-      torch.style.transform = `translate(${gx - w}px,${gy - w}px)`;
-      torch.style.visibility = $('lb').classList.contains('on') ? 'hidden' : '';
-      if (!still) requestAnimationFrame(glow);
-    })(performance.now());
-  }
 
   /* universe: twinkling stars, tumbling asteroids and shooting stars; the sun lights them up */
   const space = $('space');
@@ -789,7 +773,7 @@ loop();
     }
     return null;
   };
-  const setState = s => { if (s !== state) { cur.className = s; state = s; const tEl = $('torch'); if (tEl) tEl.classList.toggle('dim', s === 'play'); } };
+  const setState = s => { if (s !== state) { cur.className = s; state = s; } };
   addEventListener('pointermove', e => {
     x = e.clientX; y = e.clientY;
     const t = e.target instanceof Element ? e.target : document.body;
