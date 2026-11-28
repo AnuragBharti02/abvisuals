@@ -346,6 +346,37 @@ body.cc .brief button,body.cc .brief a{cursor:pointer!important}
 .rev .ver{display:flex;align-items:center;gap:6px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--green)}
 .rev .ver svg{width:13px;height:13px}
 .rev-empty{color:var(--mid);font-size:16px;padding:34px;border:1px dashed var(--line);border-radius:20px;text-align:center}
+
+/* ===== review box (on-site, Google One Tap) ===== */
+.rev .av{position:relative;overflow:hidden}.rev .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rm{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(6,6,8,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rm[hidden]{display:none}
+.rm-card{position:relative;width:min(560px,100%);max-height:calc(100svh - 40px);overflow:auto;background:#131315;border:1px solid rgba(255,216,77,.22);border-radius:24px;padding:30px 28px 26px;display:grid;gap:18px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.rm-card .eyebrow{margin:0}
+.rm-card h3{font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.rm-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:14px;cursor:pointer}
+.rm-sub{color:var(--mid);font-size:15px;line-height:1.55}
+.gsi{min-height:44px}
+.rm-note{color:#ff8f8f;font-size:13px}.rm-note:empty{display:none}
+.rm-who{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(244,241,234,.05);border:1px solid var(--line)}
+.rm-who img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#222}
+.rm-who b{display:block;font-size:15px}.rm-who span{color:var(--mid);font-size:12.5px}
+.rm-who button{background:none;border:0;color:var(--yellow);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+#rmForm{display:grid;gap:18px}#rmForm[hidden]{display:none}
+#rmForm label,#rmForm .lab{display:grid;gap:9px;font-size:14px;font-weight:500}
+#rmForm input,#rmForm textarea{width:100%;background:rgba(244,241,234,.04);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink);font:400 15px 'Inter Tight',sans-serif;outline:none;resize:vertical}
+#rmForm input:focus,#rmForm textarea:focus{border-color:var(--yellow)}
+.rm-rate{display:grid;gap:8px}
+.stars-in{display:flex;gap:2px}
+.stars-in button{background:none;border:0;padding:0 3px;font-size:30px;line-height:1;color:rgba(244,241,234,.18);cursor:pointer;transition:color .15s,transform .15s}
+.stars-in button.on{color:var(--yellow)}.stars-in button:hover{transform:scale(1.12)}
+.rm-mini{display:grid;gap:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.rm-mini>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mid)}
+.rm-mini .stars-in button{font-size:20px}
+.rm-done{padding:18px;border-radius:14px;background:rgba(123,216,143,.08);border:1px solid rgba(123,216,143,.35);font-size:15.5px}
+.rm-done[hidden]{display:none}
+body.cc .rm,body.cc .rm *{cursor:auto!important}
+body.cc .rm button{cursor:pointer!important}
 @media (prefers-reduced-motion:reduce){#render{display:none}}
 </style>
 </head>
@@ -456,8 +487,8 @@ body.cc .brief button,body.cc .brief a{cursor:pointer!important}
 <section class="sec" id="reviews" style="--c:var(--rose)" hidden>
   <div class="head">
     <div><span class="eyebrow">05 — Client reviews</span><h2>Kind <em>words.</em></h2>
-      <p class="lede">Reviews from people I've worked with. Each one is written by the client and verified with their Google sign-in.</p></div>
-    <div class="rev-cta"><div class="avg" id="revAvg" hidden></div><a class="btn pri" id="revBtn" href="#" target="_blank" rel="noopener">Leave a review</a></div>
+      <p class="lede">Written by people I've worked with, right here on this page. Each review is posted from the client's own Google account.</p></div>
+    <div class="rev-cta"><div class="avg" id="revAvg" hidden></div><button class="btn pri" id="revBtn" type="button">Leave a review</button></div>
   </div>
   <div class="revs" id="revs"></div>
   <p class="rev-empty" id="revEmpty" hidden>Worked with me? You could be the first review here. It takes about a minute.</p>
@@ -542,6 +573,35 @@ body.cc .brief button,body.cc .brief a{cursor:pointer!important}
 </div>
 <div id="tl" aria-hidden="true"><span id="tc">00:00:00:00</span><div id="trk"><i id="ph"></i></div></div>
 <div id="cur" aria-hidden="true"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0a0a0b"/></svg><svg class="ir" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6L20 20M8.6 15.4L20 4"/></svg></div>
+<div id="revModal" class="rm" hidden role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+  <div class="rm-card">
+    <button class="rm-x" type="button" id="rmX" aria-label="Close">✕</button>
+    <span class="eyebrow" style="--c:var(--rose)">Client review</span>
+    <h3 id="rmTitle">How was working with me?</h3>
+    <div id="rmStep1">
+      <p class="rm-sub">Tap your Google account to continue. Your name and photo are added for you, and your email stays private.</p>
+      <div id="gsiBtn" class="gsi"></div>
+      <p class="rm-note" id="rmErr1"></p>
+    </div>
+    <form id="rmForm" hidden novalidate>
+      <div class="rm-who"><img id="rmPhoto" alt="" referrerpolicy="no-referrer"><div><b id="rmName"></b><span>Posting with your Google account · <button type="button" id="rmSwitch">not you?</button></span></div></div>
+      <div class="rm-rate"><span class="lab">Overall *</span><div class="stars-in" data-k="overall" role="radiogroup"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div></div>
+      <div class="rm-mini">
+        <div><span>Quality of work</span><div class="stars-in" data-k="quality" role="radiogroup"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div></div>
+        <div><span>Speed</span><div class="stars-in" data-k="speed" role="radiogroup"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div></div>
+        <div><span>Communication</span><div class="stars-in" data-k="communication" role="radiogroup"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div></div>
+      </div>
+      <div class="field"><span class="lab">What did I make for you?</span>
+        <div class="chips" data-name="project"><button type="button" aria-pressed="false">Reels &amp; ads</button><button type="button" aria-pressed="false">Real estate</button><button type="button" aria-pressed="false">SaaS animation</button><button type="button" aria-pressed="false">Motion graphics</button></div>
+      </div>
+      <label>Your role and company (optional)<input name="role" maxlength="80" placeholder="e.g. Founder, Café Bloom"></label>
+      <label>Your review *<textarea name="text" rows="5" maxlength="1200" placeholder="What was it like working with me? The edit, the speed, the communication, anything that would help the next person."></textarea></label>
+      <button class="send" type="submit" id="rmPost">Post review</button>
+      <p class="rm-note" id="rmErr2"></p>
+    </form>
+    <div id="rmDone" class="rm-done" hidden><b>Thank you!</b> Your review is live on the page now.</div>
+  </div>
+</div>
 <div id="lb" aria-hidden="true"><button class="x" type="button" id="lbX">CLOSE</button><div id="lbBody"></div></div>
 
 <script type="module">
@@ -960,25 +1020,7 @@ loop();
     requestAnimationFrame(frame);
   }
 
-  /* ===== client reviews =====
-     REVIEW_FORM_URL: the Google Form clients fill in (sign-in with Google required).
-     REVIEWS_CSV_URL: the "Public" tab of the responses sheet, published to the web as CSV (no email column).
-     The section stays hidden until REVIEW_FORM_URL is filled in. */
-  const REVIEW_FORM_URL = '';
-  const REVIEWS_CSV_URL = '';
-  function parseCSV(t) {
-    const rows = []; let row = [], cell = '', q = false;
-    for (let i = 0; i < t.length; i++) {
-      const ch = t[i];
-      if (q) { if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
-      else if (ch === '"') q = true;
-      else if (ch === ',') { row.push(cell); cell = ''; }
-      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
-      else cell += ch;
-    }
-    if (cell || row.length) { row.push(cell); rows.push(row); }
-    return rows.filter(r => r.some(c => c.trim()));
-  }
+  /* ===== client reviews: cards are drawn here; the live data comes from the Firebase module below ===== */
   function renderReviews(list) {
     const box = $('revs'), empty = $('revEmpty'), avg = $('revAvg');
     box.replaceChildren();
@@ -999,6 +1041,10 @@ loop();
       const who = document.createElement('div'); who.className = 'who';
       const av = document.createElement('span'); av.className = 'av';
       av.textContent = (r.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      if (r.photo && /^https:\/\//.test(r.photo)) {
+        const im = document.createElement('img'); im.src = r.photo; im.alt = ''; im.referrerPolicy = 'no-referrer';
+        im.onerror = () => im.remove(); av.append(im);
+      }
       const meta = document.createElement('div');
       const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = (r.name || 'Client').trim();
       meta.append(nm);
@@ -1021,23 +1067,7 @@ loop();
     }
   }
   window.__renderReviews = renderReviews;
-  if (REVIEW_FORM_URL) {
-    $('reviews').hidden = false; $('revBtn').href = REVIEW_FORM_URL;
-    renderReviews([]);
-    if (REVIEWS_CSV_URL) {
-      fetch(REVIEWS_CSV_URL + (REVIEWS_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now())
-        .then(r => r.ok ? r.text() : Promise.reject(r.status))
-        .then(t => {
-          const rows = parseCSV(t); if (!rows.length) return;
-          const head = rows[0].map(h => h.trim().toLowerCase());
-          const list = rows.slice(1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])))
-                           .filter(r => (r.review || '').trim().length > 2).slice(0, 24);
-          renderReviews(list);
-        })
-        .catch(() => {});
-    }
-    addEventListener('load', () => { layout(); update(); });
-  }
+  window.__layoutTimeline = () => { layout(); update(); };
 
   /* brief form: validate, then hand off to email or WhatsApp with everything filled in */
   const form = $('brief');
@@ -1088,7 +1118,7 @@ loop();
   addEventListener('pointermove', e => {
     x = e.clientX; y = e.clientY;
     const t = e.target instanceof Element ? e.target : document.body;
-    if ($('lb').classList.contains('on') || t.closest('.brief')) return setState('hide');
+    if ($('lb').classList.contains('on') || t.closest('.brief, .rm')) return setState('hide');
     if (t.closest('.tile') || window.__heroHover) return setState('play');
     if (t.closest('.sec h2') || (!t.closest('a,button') && heroLine(x, y))) return setState('razor');
     if (t.closest('a,button,#trk')) return setState('link');
@@ -1111,6 +1141,114 @@ loop();
     document.body.appendChild(c); setTimeout(() => c.remove(), 800);
   });
 })();
+</script>
+<script type="module">
+/* ===== Live client reviews: Google One Tap + Firebase (Auth + Firestore) =====
+   Fill in the two settings below (from the Firebase console) to switch the Reviews section on.
+   These are public web identifiers, not secrets: access is controlled by the Firestore rules. */
+const FIREBASE_CONFIG = {       // public web identifiers for the abvisuals Firebase project
+  apiKey: 'AIzaSyAbUNMFq4KBWmzFUji1AkVtozFY-uGKRsE',
+  authDomain: 'abvisuals-10f47.firebaseapp.com',
+  projectId: 'abvisuals-10f47',
+  storageBucket: 'abvisuals-10f47.firebasestorage.app',
+  messagingSenderId: '911184735084',
+  appId: '1:911184735084:web:514f51c32fd2972d85e149'
+};
+const GOOGLE_CLIENT_ID = '911184735084-s5u87o4thdrcj28dfptjqq0cmnkigdr5.apps.googleusercontent.com';   // Web client ID (Authentication → Google)
+
+const $ = id => document.getElementById(id);
+if (FIREBASE_CONFIG && GOOGLE_CLIENT_ID) start().catch(() => {});
+
+async function start() {
+  const V = '10.12.2', base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const [{initializeApp}, A, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+  const app = initializeApp(FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
+
+  $('reviews').hidden = false; window.__renderReviews([]); window.__layoutTimeline && window.__layoutTimeline();
+
+  // live list: every new or edited review appears without a reload
+  F.onSnapshot(F.query(F.collection(db, 'reviews'), F.orderBy('createdAt', 'desc'), F.limit(30)), snap => {
+    window.__renderReviews(snap.docs.map(d => d.data()).filter(r => r.text).map(r => ({
+      name: r.name, photo: r.photo, role: r.role, project: r.project, overall: r.overall,
+      quality: r.quality, speed: r.speed, communication: r.communication, review: r.text })));
+    window.__layoutTimeline && window.__layoutTimeline();
+  }, () => {});
+
+  // review box
+  const modal = $('revModal'), form = $('rmForm'), vals = {overall: 0, quality: 0, speed: 0, communication: 0};
+  let gsiLoaded = null, opened = false;
+  const paint = k => form.querySelectorAll(`.stars-in[data-k="${k}"] button`).forEach(b => b.classList.toggle('on', +b.dataset.v <= vals[k]));
+  form.querySelectorAll('.stars-in').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; vals[g.dataset.k] = +b.dataset.v; paint(g.dataset.k);
+  }));
+  const chips = form.querySelector('.chips');
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b && x.getAttribute('aria-pressed') !== 'true'))); });
+
+  const loadGsi = () => gsiLoaded || (gsiLoaded = new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = () => { google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: onCredential, cancel_on_tap_outside: true, context: 'signin', itp_support: true, use_fedcm_for_prompt: true}); ok(); };
+    sc.onerror = no; document.head.appendChild(sc);
+  }));
+  async function onCredential(resp) {
+    $('rmErr1').textContent = '';
+    try { await A.signInWithCredential(auth, A.GoogleAuthProvider.credential(resp.credential)); }
+    catch (e) { $('rmErr1').textContent = "Couldn't sign you in. Please try again."; }
+  }
+  async function showStep1() {
+    $('rmStep1').hidden = false; form.hidden = true; $('rmDone').hidden = true;
+    try {
+      await loadGsi();
+      $('gsiBtn').replaceChildren();
+      google.accounts.id.renderButton($('gsiBtn'), {theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(320, $('gsiBtn').clientWidth || 320)});
+      google.accounts.id.prompt();   // One Tap: "Continue as …" with the account already in the browser
+    } catch (e) { $('rmErr1').textContent = 'Google sign-in could not load. Check your connection and try again.'; }
+  }
+  async function showForm(u) {
+    $('rmStep1').hidden = true; $('rmDone').hidden = true; form.hidden = false;
+    $('rmName').textContent = u.displayName || 'Google user';
+    $('rmPhoto').src = u.photoURL || ''; $('rmPhoto').hidden = !u.photoURL;
+    try {   // editing an earlier review
+      const d = await F.getDoc(F.doc(db, 'reviews', u.uid));
+      if (d.exists()) {
+        const r = d.data(); Object.keys(vals).forEach(k => { vals[k] = r[k] || 0; paint(k); });
+        form.elements.role.value = r.role || ''; form.elements.text.value = r.text || '';
+        chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === r.project)));
+        $('rmPost').textContent = 'Update review';
+      }
+    } catch (e) {}
+  }
+  const open = () => { opened = true; modal.hidden = false; document.body.style.overflow = 'hidden';
+    auth.currentUser ? showForm(auth.currentUser) : showStep1(); };
+  const close = () => { opened = false; modal.hidden = true; document.body.style.overflow = '';
+    try { google.accounts.id.cancel(); } catch (e) {} };
+  $('revBtn').addEventListener('click', open);
+  $('rmX').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && opened) close(); });
+  $('rmSwitch').addEventListener('click', async () => { await A.signOut(auth); try { google.accounts.id.disableAutoSelect(); } catch (e) {} showStep1(); });
+  A.onAuthStateChanged(auth, u => { if (opened && u) showForm(u); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const u = auth.currentUser, text = form.elements.text.value.trim();
+    if (!u) return showStep1();
+    if (!vals.overall) { $('rmErr2').textContent = 'Pick an overall star rating.'; return; }
+    if (text.length < 10) { $('rmErr2').textContent = 'Write a line or two about working with me.'; return; }
+    $('rmErr2').textContent = ''; $('rmPost').disabled = true;
+    try {
+      await F.setDoc(F.doc(db, 'reviews', u.uid), {
+        uid: u.uid, name: (u.displayName || 'Google user').slice(0, 80), photo: (u.photoURL || '').slice(0, 500),
+        role: form.elements.role.value.trim().slice(0, 80),
+        project: (chips.querySelector('[aria-pressed="true"]') || {}).textContent || '',
+        overall: vals.overall, quality: vals.quality, speed: vals.speed, communication: vals.communication,
+        text: text.slice(0, 1200), createdAt: F.serverTimestamp() });
+      form.hidden = true; $('rmDone').hidden = false;
+      setTimeout(() => { close(); $('reviews').scrollIntoView({behavior: 'smooth'}); }, 1600);
+    } catch (err) { $('rmErr2').textContent = "Couldn't post your review. Please try again."; }
+    finally { $('rmPost').disabled = false; }
+  });
+}
 </script>
 </body>
 </html>
