@@ -31,7 +31,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://abvisuals.in/#anurag", "name": "Anurag Bharti", "jobTitle": "Video Editor & Motion Designer", "url": "https://abvisuals.in/", "image": "https://abvisuals.in/media/anurag.jpg", "email": "mailto:anuragbharti02@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}, "sameAs": ["https://www.instagram.com/notsofunny_anurag/"], "knowsAbout": ["Video editing", "Motion graphics", "Instagram Reels editing", "Short-form video", "Real estate video editing", "SaaS product animation", "Explainer videos", "Video ads"]}, {"@type": "ProfessionalService", "@id": "https://abvisuals.in/#service", "name": "AB Visuals — Anurag Bharti", "url": "https://abvisuals.in/", "image": "https://abvisuals.in/media/og.jpg", "logo": "https://abvisuals.in/media/icon-192.png", "email": "anuragbharti02@gmail.com", "founder": {"@id": "https://abvisuals.in/#anurag"}, "description": "Freelance video editor and motion designer in Gurugram, India. I edit Instagram Reels and ads, real estate videos and SaaS product animations for brands worldwide. Fast turnaround, quotes in your currency.", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}, "areaServed": "Worldwide", "availableLanguage": ["English", "Hindi"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Video editing services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Instagram Reels and short-form ad editing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Real estate video editing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "SaaS product animation and explainer videos"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Motion graphics"}}]}}, {"@type": "WebSite", "@id": "https://abvisuals.in/#website", "url": "https://abvisuals.in/", "name": "AB Visuals — Anurag Bharti", "publisher": {"@id": "https://abvisuals.in/#anurag"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Unbounded:wght@800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Unbounded:wght@500;600;800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <style>
 :root{--bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);--card:#141416}
@@ -39,7 +39,7 @@
 html{background:var(--bg);scroll-behavior:smooth}
 body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.mono{font-family:'IBM Plex Mono',monospace}
+.mono{font-family:'Inter Tight',sans-serif}
 
 /* ---------- hero ---------- */
 #track{height:740vh}
@@ -56,19 +56,19 @@ a{color:inherit}
 .acts{margin-left:auto}
 #glow{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(rgba(244,241,234,.1),rgba(244,241,234,0))}
 #cross{position:absolute;left:32px;right:32px;top:37.5%;height:1px;background:var(--line)}
-#cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
+#cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'Inter Tight',sans-serif;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
 .logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:.09em;text-decoration:none;pointer-events:auto}
 .acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
 .acts a,.acts button{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid rgba(244,241,234,.55);border-radius:99px;color:var(--ink);background:none;text-decoration:none;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
 .acts a:hover,.acts button:hover{background:var(--ink);color:var(--bg)}
 .acts i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .acts b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
-#hint{position:absolute;left:50%;top:33px;transform:translateX(-50%);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line);text-decoration:none;z-index:3}
+#hint{position:absolute;left:50%;top:33px;transform:translateX(-50%);font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line);text-decoration:none;z-index:3}
 .bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;font-size:12.5px;line-height:1.35;pointer-events:none;z-index:3}
 .bot p{color:var(--ink);max-width:21em}
-.bot .mid{font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .mid{font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em}
 .bot .mid s{text-decoration:none;color:var(--mid);margin:0 .9em}
-.bot .r{justify-self:end;display:flex;gap:12px;align-items:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-decoration:none;pointer-events:auto}
+.bot .r{justify-self:end;display:flex;gap:12px;align-items:center;font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;text-decoration:none;pointer-events:auto}
 .bot .r:after{content:"";width:22px;height:1px;background:var(--ink)}
 #rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
 #name{position:absolute;left:0;top:0;padding:6px 11px;background:var(--ink);color:var(--bg);border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .16s;white-space:nowrap;z-index:4}
@@ -82,11 +82,11 @@ a{color:inherit}
 #lb{position:fixed;inset:0;z-index:30;background:rgba(10,10,11,.94);display:none;place-items:center;padding:72px 24px 32px}
 #lb.on{display:grid}
 #lb video{max-width:100%;max-height:calc(100svh - 120px);border-radius:10px;background:#000}
-#lb .ph{color:var(--mid);font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+#lb .ph{color:var(--mid);font:400 12px 'Inter Tight',sans-serif;letter-spacing:.06em}
 
 /* ---------- sections ---------- */
 .sec{padding:128px 32px;border-top:1px solid var(--line);position:relative;background:var(--bg)}
-.eyebrow{display:block;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);margin-bottom:22px;text-transform:uppercase}
+.eyebrow{display:block;font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--mid);margin-bottom:22px;text-transform:uppercase}
 .sec h2{font-weight:400;font-size:clamp(34px,4.6vw,76px);line-height:1;letter-spacing:-.05em;max-width:14em}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .filters{display:flex;gap:7px;flex-wrap:wrap}
@@ -101,15 +101,15 @@ a{color:inherit}
 .gh .tile{aspect-ratio:16/9}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .tile:hover video{transform:scale(1.03)}
-.tile .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mid);font:400 13px 'IBM Plex Mono',monospace;background:linear-gradient(#1a1a1d,#0f0f11)}
+.tile .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mid);font:400 13px 'Inter Tight',sans-serif;background:linear-gradient(#1a1a1d,#0f0f11)}
 .tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 13px;display:flex;justify-content:space-between;align-items:end;gap:10px;font-size:13px;font-weight:500;background:linear-gradient(rgba(10,10,11,0),rgba(10,10,11,.75))}
-.tile figcaption span{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);text-transform:uppercase;white-space:nowrap}
+.tile figcaption span{font:400 10.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--mid);text-transform:uppercase;white-space:nowrap}
 .hide{display:none!important}
 
 .svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .svc div{padding:28px 24px 8px 0}
 .svc div+div{padding-left:24px;border-left:1px solid var(--line)}
-.svc .n,.steps .n{font:400 11.5px 'IBM Plex Mono',monospace;color:var(--mid);letter-spacing:.06em}
+.svc .n,.steps .n{font:400 11.5px 'Inter Tight',sans-serif;color:var(--mid);letter-spacing:.06em}
 .svc h3,.steps h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:40px 0 12px}
 .svc p,.steps p,.about p{color:var(--mid);font-size:15px;line-height:1.55}
 
@@ -119,14 +119,14 @@ a{color:inherit}
 .steps h3{margin-top:22px}
 .terms{border-top:1px solid var(--line)}
 .terms div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
-.terms dt{font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);text-transform:uppercase;padding-top:3px}
+.terms dt{font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--mid);text-transform:uppercase;padding-top:3px}
 
 .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
 .about p{font-size:clamp(17px,1.5vw,22px);color:var(--ink);line-height:1.45;letter-spacing:-.01em}
 .about p+p{margin-top:1em;color:var(--mid)}
 .facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .facts div{padding:18px 0;border-bottom:1px solid var(--line)}
-.facts span{display:block;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);text-transform:uppercase;margin-bottom:6px}
+.facts span{display:block;font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--mid);text-transform:uppercase;margin-bottom:6px}
 
 #contact h2{font-size:clamp(44px,8vw,150px);max-width:none;margin-bottom:48px}
 #contact h2 em{font-style:normal;color:var(--mid)}
@@ -134,8 +134,8 @@ a{color:inherit}
 .links a{display:flex;align-items:center;gap:12px;height:52px;padding:0 24px;border:1px solid rgba(244,241,234,.55);border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background .2s,color .2s}
 .links a:hover,.links a.pri{background:var(--ink);color:var(--bg)}
 .links a.pri:hover{background:none;color:var(--ink)}
-.note{margin-top:28px;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);text-transform:uppercase}
-footer.end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 32px;border-top:1px solid var(--line);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid)}
+.note{margin-top:28px;font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--mid);text-transform:uppercase}
+footer.end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 32px;border-top:1px solid var(--line);font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.06em;color:var(--mid)}
 
 @media (max-width:1000px){
   .gv{grid-template-columns:repeat(3,1fr)}.svc{grid-template-columns:1fr 1fr}.svc div:nth-child(3){padding-left:0;border-left:0}
@@ -169,7 +169,7 @@ footer.end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pa
 #tc{font:500 11px 'IBM Plex Mono',monospace;color:var(--red);letter-spacing:.06em;min-width:94px;display:flex;align-items:center;gap:7px}
 #tc:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
 #trk{position:relative;flex:1;height:100%;display:flex;gap:2px;pointer-events:auto}
-#trk a{height:100%;min-width:0;border-radius:3px;background:var(--c);color:#0a0a0b;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;display:flex;align-items:center;padding:0 7px;text-decoration:none;overflow:hidden;white-space:nowrap;opacity:.42;transition:opacity .25s}
+#trk a{height:100%;min-width:0;border-radius:3px;background:var(--c);color:#0a0a0b;font:500 10px 'Inter Tight',sans-serif;letter-spacing:.06em;display:flex;align-items:center;padding:0 7px;text-decoration:none;overflow:hidden;white-space:nowrap;opacity:.42;transition:opacity .25s}
 #trk a.on,#trk a:hover{opacity:1}
 #ph{position:absolute;top:-7px;bottom:-4px;left:0;width:2px;margin-left:-1px;background:var(--red);pointer-events:none}
 #ph:before{content:"";position:absolute;top:-1px;left:-4px;border:5px solid transparent;border-top-color:var(--red)}
@@ -236,7 +236,7 @@ body.cc #lb,body.cc #lb *{cursor:auto!important}
 #cap{top:calc(50% - var(--hs) * .98 - 34px);width:min(30em,86vw);font-size:clamp(12.5px,1.05vw,17px);font-weight:500;letter-spacing:.07em;line-height:1.45;color:var(--ink)}
 
 /* universe: starfield canvas behind everything */
-#space{position:fixed;inset:0;z-index:-1;pointer-events:none;display:block}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 body,.stage,.sec{background:transparent}
 
 /* greeting pill at the top of the site */
@@ -260,16 +260,16 @@ body,.stage,.sec{background:transparent}
 .photo:hover img{filter:none}
 .photo .mono{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(90px,11vw,170px)/1 'Unbounded',sans-serif;letter-spacing:-.06em;
   background:linear-gradient(160deg,#fff 10%,var(--yellow) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.photo .rec,.photo .file{position:absolute;z-index:2;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--ink)}
+.photo .rec,.photo .file{position:absolute;z-index:2;font:500 11px 'Inter Tight',sans-serif;letter-spacing:.08em;color:var(--ink)}
 .photo .rec{top:20px;left:22px;display:flex;align-items:center;gap:7px}
 .photo .rec i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2) infinite}
 .photo .file{left:18px;bottom:18px;padding:6px 11px;border-radius:99px;background:rgba(10,10,11,.65);backdrop-filter:blur(6px)}
 @keyframes blink{50%{opacity:.15}}
 .photo .badge{position:absolute;z-index:3;right:-38px;top:-38px;width:150px;height:150px;animation:spin 24s linear infinite}
-.photo .badge text{font:600 13.2px 'IBM Plex Mono',monospace;letter-spacing:.16em;fill:var(--ink)}
+.photo .badge text{font:600 12.4px 'Inter Tight',sans-serif;letter-spacing:.1em;fill:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .intro h2{margin:0 0 30px}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;
+.serif{font-style:normal;
   background:linear-gradient(90deg,#fffaf0,var(--yellow) 75%);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-right:.08em}
 .intro p{color:var(--mid);font-size:clamp(15.5px,1.15vw,18px);line-height:1.65;max-width:34em}
 .intro p+p{margin-top:1em}
@@ -287,7 +287,7 @@ body,.stage,.sec{background:transparent}
 .qs details:last-child{border-bottom:1px solid var(--line)}
 .qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;font-size:clamp(16px,1.25vw,19px);font-weight:500;transition:color .2s}
 .qs summary::-webkit-details-marker{display:none}
-.qs summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 18px 'IBM Plex Mono',monospace;color:var(--yellow);transition:transform .3s,background .3s,color .3s}
+.qs summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 18px 'Inter Tight',sans-serif;color:var(--yellow);transition:transform .3s,background .3s,color .3s}
 .qs details[open] summary:after{transform:rotate(45deg);background:var(--yellow);color:#0a0a0b;border-color:var(--yellow)}
 .qs summary:hover{color:#fff3c4}
 .qs details p{color:var(--mid);font-size:15.5px;line-height:1.65;padding:0 56px 26px 0;max-width:42em}
@@ -351,14 +351,14 @@ body.cc .brief button,body.cc .brief a{cursor:pointer!important}
 .rev:hover{border-color:rgba(255,216,77,.35);transform:translateY(-3px)}
 .rev .stars{color:var(--yellow);font-size:17px;letter-spacing:3px}
 .rev blockquote{font-size:16px;line-height:1.6;color:var(--ink);quotes:"\201C" "\201D"}
-.rev blockquote:before{content:open-quote;display:block;font:400 54px/.6 'Instrument Serif',Georgia,serif;color:var(--yellow);margin-bottom:10px}
+.rev blockquote:before{content:open-quote;display:block;font:800 46px/.6 'Unbounded',sans-serif;color:var(--yellow);margin-bottom:10px}
 .rev .scores{display:flex;flex-wrap:wrap;gap:6px}
-.rev .scores span{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;padding:5px 9px;border-radius:99px;background:rgba(244,241,234,.06);color:var(--mid)}
+.rev .scores span{font:500 11px 'Inter Tight',sans-serif;letter-spacing:.05em;padding:5px 9px;border-radius:99px;background:rgba(244,241,234,.06);color:var(--mid)}
 .rev .scores b{color:var(--ink);font-weight:500}
 .rev .who{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
 .rev .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 14px 'Inter Tight',sans-serif;color:#0a0a0b;background:linear-gradient(135deg,#fff,var(--yellow))}
 .rev .nm{font-weight:600;font-size:15px}.rev .rl{color:var(--mid);font-size:13px;margin-top:2px}
-.rev .ver{display:flex;align-items:center;gap:6px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--green)}
+.rev .ver{display:flex;align-items:center;gap:6px;font:500 11px 'Inter Tight',sans-serif;letter-spacing:.04em;color:var(--green)}
 .rev .ver svg{width:13px;height:13px}
 .rev-empty{color:var(--mid);font-size:16px;padding:34px;border:1px dashed var(--line);border-radius:20px;text-align:center}
 
@@ -399,6 +399,31 @@ body.cc .rm button{cursor:pointer!important}
 #space{will-change:auto}
 
 @media (prefers-reduced-motion:reduce){#render{display:none}}
+
+/* ===== clean-up pass (2026-11-29): two fonts, readable labels, calmer background, compact timeline ===== */
+.sec h2{font-family:'Unbounded','Inter Tight',sans-serif;font-weight:600;font-size:clamp(30px,3.9vw,64px);line-height:1.06;letter-spacing:-.035em}
+#contact .contact2 h2{font-size:clamp(30px,3.1vw,58px)}
+.serif{background:linear-gradient(90deg,#fffaf0,var(--yellow) 75%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.svc h3,.steps h3{font-weight:600}
+.eyebrow,.terms dt,.facts span,.note,.svc .n,.steps .n{font-size:13px;font-weight:500;letter-spacing:.08em}
+.eyebrow,.terms dt,.facts span{color:#b4b1aa}
+.tile figcaption span{font-size:11.5px;font-weight:500;letter-spacing:.06em}
+footer.end{font-size:12.5px;letter-spacing:.06em}
+.lede,.intro p,.svc p,.steps p{color:#a9a6a0}
+/* yellow glows off: the stars and planets carry the mood */
+#glow{background:linear-gradient(rgba(244,241,234,.08),rgba(244,241,234,0))}
+.sec:after,#contact:after{display:none}
+/* timeline: full on the hero, a slim strip over the content (expands on hover) */
+#tl{transition:height .25s,opacity .25s}
+#tl.mini{height:6px;bottom:14px;opacity:.75}
+#tl.mini:hover{height:22px;opacity:1}
+#tl.mini #tc{font-size:0;min-width:0;gap:0}
+#tl.mini #tc:before{width:6px;height:6px}
+#tl.mini #trk a{font-size:0;padding:0}
+#tl.mini:hover #trk a{font-size:10px;padding:0 7px}
+#tl.mini #ph{top:-4px;bottom:-3px}
+#tl.mini #ph:before{display:none}
+@media (max-width:760px){#tl.mini:hover #trk a{font-size:0}}
 </style>
 </head>
 <body>
@@ -444,10 +469,10 @@ body.cc .rm button{cursor:pointer!important}
 <section class="sec" id="services" style="--c:var(--teal)">
   <div class="head"><div><span class="eyebrow">02 — Services</span><h2>What I <em>make.</em></h2></div></div>
   <div class="svc">
-    <div><span class="n">01</span><h3>Short-form reels & ads</h3><p>Hook-first edits for Instagram, TikTok and YouTube Shorts. Pacing, captions, motion graphics and sound, cut to hold attention.</p></div>
-    <div><span class="n">02</span><h3>Real estate reels</h3><p>Property tours, listings, agent reels, luxury homes, commercial spaces and drone footage, edited to sell the space.</p></div>
-    <div><span class="n">03</span><h3>SaaS animation</h3><p>Landscape product explainers and launch videos: UI animation, kinetic type and clean transitions that make software easy to understand.</p></div>
-    <div><span class="n">04</span><h3>Motion graphics</h3><p>Titles, kinetic captions, graphs and brand animation that slot into any edit.</p></div>
+    <div><span class="n">01</span><h3>Short-form reels & ads</h3><p>Hook-first edits for Instagram, TikTok and Shorts, cut to hold attention.</p></div>
+    <div><span class="n">02</span><h3>Real estate reels</h3><p>Tours, listings, agent reels and drone footage, edited to sell the space.</p></div>
+    <div><span class="n">03</span><h3>SaaS animation</h3><p>Product explainers and launch videos that make software easy to understand.</p></div>
+    <div><span class="n">04</span><h3>Motion graphics</h3><p>Titles, kinetic captions, graphs and brand animation.</p></div>
   </div>
 </section>
 
@@ -455,13 +480,13 @@ body.cc .rm button{cursor:pointer!important}
   <div class="head"><div><span class="eyebrow">03 — Process & terms</span><h2>Simple, fast, <em>clear.</em></h2></div></div>
   <div class="two">
     <div class="steps">
-      <div><span class="n">01</span><h3>Brief</h3><p>Send your footage, references and goal by email or WhatsApp, or book a quick call.</p></div>
-      <div><span class="n">02</span><h3>First cut</h3><p>Reels within 48 hours. SaaS animation starts with a script and storyboard; first draft in 5–7 days.</p></div>
-      <div><span class="n">03</span><h3>Revisions</h3><p>Two rounds included. Timestamped notes keep feedback quick.</p></div>
-      <div><span class="n">04</span><h3>Delivery</h3><p>Final files in every size you need, ready to post or run as ads.</p></div>
+      <div><span class="n">01</span><h3>Brief</h3><p>Footage, references and the goal, by email or WhatsApp.</p></div>
+      <div><span class="n">02</span><h3>First cut</h3><p>Reels in 48 hours. SaaS animation in 5–7 days.</p></div>
+      <div><span class="n">03</span><h3>Revisions</h3><p>Two rounds included.</p></div>
+      <div><span class="n">04</span><h3>Delivery</h3><p>Every size you need, ready to post.</p></div>
     </div>
     <dl class="terms">
-      <div><dt>Pricing</dt><dd>On request. Send your brief and get a quote within 24 hours.</dd></div>
+      <div><dt>Pricing</dt><dd>On request · quote within 24 hours</dd></div>
       <div><dt>Revisions</dt><dd>2 rounds included</dd></div>
       <div><dt>Formats</dt><dd>Reels 1080×1920 (1:1 and 4:5 on request) · SaaS 1920×1080 or 4K</dd></div>
       <div><dt>Payment</dt><dd>50% to start, 50% on delivery · PayPal, Wise or bank transfer</dd></div>
@@ -481,7 +506,7 @@ body.cc .rm button{cursor:pointer!important}
       <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
         <defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
         <circle cx="100" cy="100" r="99" fill="#0a0a0b" stroke="rgba(255,216,77,.45)"/>
-        <text><textPath href="#ring" startOffset="0">ANURAG BHARTI • EDITOR • MOTION • GURUGRAM • ANURAG BHARTI • EDITOR • MOTION • GURUGRAM •</textPath></text>
+        <text><textPath href="#ring" startOffset="0" textLength="462" lengthAdjust="spacing">ANURAG BHARTI • EDITOR • MOTION • GURUGRAM • ANURAG BHARTI • EDITOR • MOTION • GURUGRAM •</textPath></text>
         <circle cx="100" cy="100" r="30" fill="#ffd84d"/>
         <path d="M92 86v28l22-14z" fill="#0a0a0b"/>
       </svg>
@@ -489,9 +514,8 @@ body.cc .rm button{cursor:pointer!important}
     <div class="intro">
       <span class="eyebrow">04 — About</span>
       <h2>Hook first.<br>Story always.<br><em class="serif">Never boring.</em></h2>
-      <p>I'm Anurag Bharti, a video editor and motion designer from Gurugram, India. I turn raw footage into short-form reels, real estate tours and SaaS animations that people actually stop scrolling for.</p>
-      <p>Every edit starts with the hook, then the story, then the rhythm: cuts, captions, motion graphics and sound all pulling in the same direction.</p>
-      <p>I work remotely with brands, creators, agencies and real estate teams in every time zone. My Instagram says "not so funny", but my edits are a different story.</p>
+      <p>I'm Anurag Bharti, a video editor and motion designer from Gurugram, India. I turn raw footage into reels, real estate tours and SaaS animations people stop scrolling for.</p>
+      <p>I work remotely with brands, creators, agencies and real estate teams in every time zone.</p>
       <div class="facts">
         <div><span>Based in</span>Gurugram, India (IST)</div>
         <div><span>Available</span>All time zones</div>
@@ -506,7 +530,7 @@ body.cc .rm button{cursor:pointer!important}
 <section class="sec" id="reviews" style="--c:var(--rose)" hidden>
   <div class="head">
     <div><span class="eyebrow">05 — Client reviews</span><h2>Kind <em>words.</em></h2>
-      <p class="lede">Written by people I've worked with, right here on this page. Each review is posted from the client's own Google account.</p></div>
+      <p class="lede">Posted by clients from their own Google accounts.</p></div>
     <div class="rev-cta"><div class="avg" id="revAvg" hidden></div><button class="btn pri" id="revBtn" type="button">Leave a review</button></div>
   </div>
   <div class="revs" id="revs"></div>
@@ -518,19 +542,15 @@ body.cc .rm button{cursor:pointer!important}
     <div>
       <span class="eyebrow">06 — Before you ask</span>
       <h2>Good to <em>know.</em></h2>
-      <p class="lede">The things clients usually ask in the first message. Still curious? Ping me on WhatsApp.</p>
+      <p class="lede">Still curious? Message me on WhatsApp.</p>
     </div>
     <div class="qs">
-      <details><summary>Do you only work with clients in India?</summary><p>Not at all. Everything happens online, so location doesn't matter. Send footage through Google Drive, Dropbox or WeTransfer, we chat on email or WhatsApp, and we hop on a Google Meet or Zoom call when it's easier to talk.</p></details>
+      <details><summary>Do you only work with clients in India?</summary><p>Not at all. Everything happens online: footage by Google Drive, Dropbox or WeTransfer, chat on email or WhatsApp, calls on Meet or Zoom.</p></details>
       <details><summary>Single videos or regular work?</summary><p>Either works. Bring me one video, a batch for a campaign, or a steady flow of edits every month for your brand or page.</p></details>
-      <details><summary>When are you online?</summary><p>I'm in Gurugram, India (IST, UTC+5:30), but I keep my hours flexible for clients abroad. Messages get a reply within 12 hours, and calls can fit your morning or evening wherever you are.</p></details>
-      <details><summary>How much does an edit cost?</summary><p>It depends on the length, the raw footage, how much motion graphics it needs and how many versions you want, so I quote per project. Share the details and you'll have a price within 24 hours, in your own currency.</p></details>
-      <details><summary>How quickly will I get the first cut?</summary><p>For reels, usually within 48 hours. SaaS animations begin with a script and storyboard, then the first draft follows in 5–7 days. In a rush? Tell me the date and I'll plan for it.</p></details>
-      <details><summary>What if I want changes?</summary><p>Two rounds of changes are included in every project. Notes with timestamps make them quick to apply. Need more? We can add extra rounds.</p></details>
+      <details><summary>How much does an edit cost?</summary><p>It depends on length, footage and how much motion graphics it needs, so I quote per project, within 24 hours and in your currency.</p></details>
+      <details><summary>How quickly will I get the first cut?</summary><p>Reels within 48 hours; SaaS animations in 5–7 days after the script. In a rush? Tell me the date.</p></details>
       <details><summary>Can I test you with one video first?</summary><p>Sure. If you're planning regular work, start with one paid test edit and decide after you've seen the result.</p></details>
-      <details><summary>What do you need from me to start?</summary><p>The raw footage or a link to it, two or three videos you like the style of, your logo, fonts and colours, any script or key points, the deadline, and the platform it's going on.</p></details>
-      <details><summary>Which formats and sizes do you deliver?</summary><p>Ready-to-post MP4 files in 9:16, 1:1, 4:5 or 16:9. SaaS videos in 1080p or 4K.</p></details>
-      <details><summary>How do I pay?</summary><p>Half before I start, half when the final files are delivered. PayPal, Wise and bank transfer all work.</p></details>
+      <details><summary>What do you need from me to start?</summary><p>The footage, 2–3 reference videos, your logo and colours, the deadline and the platform.</p></details>
     </div>
   </div>
 </section>
@@ -540,13 +560,7 @@ body.cc .rm button{cursor:pointer!important}
     <div>
       <span class="eyebrow">07 — Contact</span>
       <h2>Have footage?<br><em>Let's make it move.</em></h2>
-      <p class="lede">Send me the raw clips and the idea. I'll send back something people want to watch twice. Clients from any country are welcome, and quotes come in your currency.</p>
-      <h3 class="nexth">From brief to final export</h3>
-      <ol class="next">
-        <li><b>Import.</b> You share the footage and the goal. I reply within 12 hours with a plan or a few questions.</li>
-        <li><b>Rough cut.</b> We lock the scope, deadline and price, and I start cutting.</li>
-        <li><b>Export.</b> You review, I polish, and the final files land in your inbox.</li>
-      </ol>
+      <p class="lede">Send the raw clips and the idea. I reply within 12 hours with a plan and a quote in your currency.</p>
       <div class="rows">
         <a href="mailto:anuragbharti02@gmail.com?subject=New%20project%20from%20abvisuals.in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>anuragbharti02@gmail.com</a>
         <a href="https://www.instagram.com/notsofunny_anurag/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>@notsofunny_anurag</a>
@@ -555,29 +569,21 @@ body.cc .rm button{cursor:pointer!important}
       <p class="greet"><i class="dot"></i><span data-greet>Hello. I'm online in Gurugram, India.</span></p>
     </div>
     <form class="brief" id="brief" novalidate>
-      <p class="fhead"><b>Drop the details here, I'll take it from there.</b> Fields with * are needed.</p>
+      <p class="fhead"><b>Tell me about the project.</b></p>
       <div class="two-f">
         <label>Name *<input name="name" autocomplete="name" placeholder="Your name"><span class="err"></span></label>
         <label>Email *<input name="email" type="email" autocomplete="email" placeholder="you@company.com"><span class="err"></span></label>
       </div>
-      <div class="field"><span class="lab">This is for… *</span>
-        <div class="chips" data-name="need"><button type="button" aria-pressed="true">A single video</button><button type="button" aria-pressed="false">A batch of videos</button><button type="button" aria-pressed="false">Ongoing monthly work</button></div>
-      </div>
       <div class="field"><span class="lab">Style (pick any)</span>
         <div class="chips multi" data-name="type"><button type="button" aria-pressed="false">Reels &amp; ads</button><button type="button" aria-pressed="false">Real estate</button><button type="button" aria-pressed="false">SaaS animation</button><button type="button" aria-pressed="false">Motion graphics</button></div>
       </div>
-      <label>The idea *<textarea name="details" rows="5" placeholder="e.g. 5 reels for a new café launch. I have about 40 minutes of phone footage and want them live by next Friday."></textarea><span class="err"></span></label>
-      <div class="two-f">
-        <label>Budget range (optional)<input name="budget" placeholder="e.g. $300–500"></label>
-        <label>Needed by (optional)<input name="deadline" placeholder="e.g. 20 December"></label>
-      </div>
-      <label>Where are you based? (optional)<input name="tz" placeholder="e.g. Dubai, UAE"></label>
+      <label>The idea *<textarea name="details" rows="5" placeholder="e.g. 5 reels for a café launch, about 40 min of phone footage, needed by next Friday."></textarea><span class="err"></span></label>
       <button class="send" type="submit">Export my brief →</button>
       <div class="sent" id="sent" hidden>
         <p><b>Brief exported.</b> Pick where it should land, and it opens with everything already typed:</p>
         <div class="sendvia"><a id="viaMail" class="btn pri" href="#">Send by email</a><a id="viaWa" class="btn wa-s" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
       </div>
-      <p class="small">Nothing you type here is saved on this website. It goes straight to my email or WhatsApp, only to reply to you.</p>
+      <p class="small">Nothing is saved on this site. It goes straight to my email or WhatsApp.</p>
     </form>
   </div>
 </section>
@@ -741,7 +747,7 @@ function placeholder(w, vert, done) {
   const draw = () => {
     const x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, cv.height);
     g.addColorStop(0, '#1b1b1e'); g.addColorStop(1, '#0e0e10'); x.fillStyle = g; x.fillRect(0, 0, cv.width, cv.height);
-    x.fillStyle = '#8d8b86'; x.font = "400 22px 'IBM Plex Mono', monospace"; x.fillText(CAT[w.cat].toUpperCase(), 36, 62);
+    x.fillStyle = '#8d8b86'; x.font = "500 22px 'Inter Tight', sans-serif"; x.fillText(CAT[w.cat].toUpperCase(), 36, 62);
     x.fillText(vert ? '9:16' : '16:9', cv.width - 36 - x.measureText(vert ? '9:16' : '16:9').width, 62);
     x.fillStyle = '#f4f1ea'; x.font = "500 40px 'Inter Tight', sans-serif"; x.fillText(w.title, 36, cv.height - 56);
     x.fillStyle = 'rgba(244,241,234,.35)'; x.font = "300 48px 'Inter Tight', sans-serif"; x.fillText('+', cv.width / 2 - 14, cv.height / 2 + 16);
@@ -943,6 +949,7 @@ loop();
     const f = scrollY / Math.max(1, track.offsetHeight - innerHeight);
     const o = 1 - Math.min(1, Math.max(0, (f - .1) / .06));
     hello.style.opacity = o; hello.style.visibility = o < .02 ? 'hidden' : '';
+    const tlEl = $('tl'); if (tlEl) tlEl.classList.toggle('mini', scrollY > track.offsetHeight - innerHeight * .6);
   };
   addEventListener('scroll', fadeHello, {passive:true}); fadeHello();
   addEventListener('scroll', update, {passive:true});
@@ -977,25 +984,72 @@ loop();
   if (space && space.getContext) {
     const ctx = space.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rnd = (a, b) => a + Math.random() * (b - a);
-    let W = 0, H = 0, stars = [], rocks = [], shoot = null, nextShoot = performance.now() + 3500, last = performance.now();
+    let W = 0, H = 0, K = 1, stars = [], rocks = [], planets = [], shoot = null, nextShoot = performance.now() + 3500, last = performance.now();
     function size() {
-      const D = Math.min(devicePixelRatio || 1, 1.5);
-      const changed = Math.abs(innerWidth - W) > 40 || !stars.length;
+      const D = Math.min(devicePixelRatio || 1, 1.5); K = D;   // K keeps the approved look: stars, asteroids and their motion at the size they had before the canvas was sized to the screen
+      const changed = Math.abs(innerWidth - W) > 40 || Math.abs(innerHeight - H) > 120 || !stars.length;
       W = innerWidth; H = innerHeight;
       space.width = W * D; space.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
+      if (W > 0 && (!planets.length || changed)) planets = makePlanets();
       if (!changed) return;
-      stars = Array.from({length: Math.min(420, Math.round(W * H / 3200))}, () => {
+      stars = Array.from({length: Math.round(Math.min(420, W * H / 3200) / (D * D))}, () => {
         const z = Math.random() ** 1.7, c = Math.random();
-        return {x: Math.random() * W, y: Math.random() * H, z, r: .35 + z * 1.3, a: .25 + Math.random() * .6,
+        return {x: Math.random() * W, y: Math.random() * H, z, r: (.35 + z * 1.3) * D, a: .25 + Math.random() * .6,
                 tw: rnd(.5, 2.2), ph: Math.random() * 6.28, c: c < .12 ? '255,224,165' : c < .28 ? '200,218,255' : '255,255,255'};
       });
-      rocks = Array.from({length: W < 760 ? 5 : 10}, () => {
-        const z = rnd(.3, 1), sz = rnd(4, 16) * z + 3, n = 7 + (Math.random() * 4 | 0);
+      rocks = Array.from({length: Math.max(3, Math.round((W < 760 ? 5 : 10) / (D * D)))}, () => {
+        const z = rnd(.3, 1), sz = (rnd(4, 16) * z + 3) * D, n = 7 + (Math.random() * 4 | 0);
         return {x: Math.random() * W, y: Math.random() * H, z, s: sz, rot: Math.random() * 6.28, vr: rnd(-.3, .3),
-                vx: rnd(-10, 10) * z, vy: rnd(-4, 4) * z,
+                vx: rnd(-10, 10) * z * D, vy: rnd(-4, 4) * z * D,
                 pts: Array.from({length: n}, (_, i) => { const a = i / n * 6.283 + rnd(-.2, .2), k = rnd(.7, 1.15); return [Math.cos(a) * sz * k, Math.sin(a) * sz * k]; }),
                 craters: Array.from({length: 2 + (Math.random() * 2 | 0)}, () => [rnd(-.4, .4) * sz, rnd(-.4, .4) * sz, rnd(.12, .24) * sz])};
       });
+    }
+    /* planets: drawn once to their own canvases, then drift slowly with the scroll */
+    function planet(R, c, opt) {
+      const ring = opt.ring ? R * 1.95 : 0, S = Math.ceil((ring || R * 1.25) * 2 + 8), cv = document.createElement('canvas');
+      cv.width = cv.height = S; const g = cv.getContext('2d'), o = S / 2;
+      g.translate(o, o); g.rotate(opt.tilt || 0);
+      const ringPart = front => {
+        if (!ring) return;
+        g.save(); g.scale(1, .26);
+        g.beginPath(); g.arc(0, 0, ring, front ? 0 : Math.PI, front ? Math.PI : 6.283); g.arc(0, 0, ring * .66, front ? Math.PI : 6.283, front ? 0 : Math.PI, true); g.closePath();
+        const rg = g.createRadialGradient(0, 0, ring * .66, 0, 0, ring);
+        rg.addColorStop(0, `rgba(${opt.ring},.05)`); rg.addColorStop(.25, `rgba(${opt.ring},.55)`); rg.addColorStop(.5, `rgba(${opt.ring},.25)`);
+        rg.addColorStop(.62, `rgba(${opt.ring},.6)`); rg.addColorStop(1, `rgba(${opt.ring},0)`);
+        g.fillStyle = rg; g.fill(); g.restore();
+      };
+      const halo = g.createRadialGradient(0, 0, R * .9, 0, 0, R * 1.25);
+      halo.addColorStop(0, `rgba(${c[1]},.22)`); halo.addColorStop(1, `rgba(${c[1]},0)`);
+      g.fillStyle = halo; g.beginPath(); g.arc(0, 0, R * 1.25, 0, 6.283); g.fill();
+      ringPart(false);
+      g.save(); g.beginPath(); g.arc(0, 0, R, 0, 6.283); g.clip();
+      const b = g.createRadialGradient(-R * .45, -R * .5, R * .1, 0, 0, R * 1.05);
+      b.addColorStop(0, `rgb(${c[0]})`); b.addColorStop(.55, `rgb(${c[1]})`); b.addColorStop(1, `rgb(${c[2]})`);
+      g.fillStyle = b; g.fillRect(-R, -R, R * 2, R * 2);
+      if (opt.bands) for (let i = 0; i < 9; i++) {
+        const y = -R + (i + .5) * R * 2 / 9 + rnd(-R * .06, R * .06);
+        g.fillStyle = i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(60,30,0,.10)'; g.fillRect(-R, y, R * 2, rnd(.08, .2) * R);
+      }
+      if (opt.spots) for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.arc(rnd(-.6, .6) * R, rnd(-.6, .6) * R, rnd(.06, .18) * R, 0, 6.283); g.fill(); }
+      const sh = g.createRadialGradient(-R * .55, -R * .55, R * .2, -R * .2, -R * .2, R * 1.9);
+      sh.addColorStop(0, 'rgba(5,5,8,0)'); sh.addColorStop(.5, 'rgba(5,5,8,.15)'); sh.addColorStop(.85, 'rgba(5,5,8,.85)'); sh.addColorStop(1, 'rgba(5,5,8,.95)');
+      g.fillStyle = sh; g.fillRect(-R, -R, R * 2, R * 2);
+      g.restore();
+      g.strokeStyle = `rgba(${c[0]},.35)`; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, R - .5, Math.PI * .95, Math.PI * 1.55); g.stroke();
+      ringPart(true);
+      return cv;
+    }
+    function makePlanets() {
+      const m = Math.max(320, Math.min(W, H)), small = W < 760;
+      return [
+        {cv: planet(m * (small ? .13 : .1), ['255,244,214', '226,190,120', '96,66,34'], {bands: 1, ring: '255,226,160', tilt: -.32}),
+         fx: small ? .8 : .86, fy: small ? .24 : .3, dx: 0, z: .015, vx: -1.2, hero: 1},
+        {cv: planet(m * (small ? .05 : .042), ['190,240,255', '70,150,190', '16,40,64'], {spots: 1}),
+         fx: .1, fy: .78, dx: 0, z: .09, vx: .9},
+        {cv: planet(m * (small ? .035 : .028), ['255,200,180', '196,96,72', '60,22,18'], {spots: 1}),
+         fx: .64, fy: 1.55, dx: 0, z: .14, vx: -.6},
+      ];
     }
     const wrap = (v, m, pad) => ((v + pad) % (m + 2 * pad) + (m + 2 * pad)) % (m + 2 * pad) - pad;
     let lastDraw = 0;
@@ -1006,16 +1060,24 @@ loop();
       const sun = window.__sun, sy = scrollY;
       ctx.clearRect(0, 0, W, H);
       for (const st of stars) {
-        const y = wrap(st.y - sy * st.z * .12, H, 2);
+        const y = wrap(st.y - sy * st.z * .12 * K, H, 2);
         let a = st.a * (still ? 1 : .62 + .38 * Math.sin(t * .001 * st.tw + st.ph)), r = st.r;
         if (sun) { const d = Math.hypot(st.x - sun.x, y - sun.y); if (d < 300) { const k = 1 - d / 300; a = Math.min(1, a + k * .9); r += k * .9; } }
         ctx.fillStyle = `rgba(${st.c},${a})`;
         if (r < .9) ctx.fillRect(st.x - r, y - r, r * 2, r * 2);
         else { ctx.beginPath(); ctx.arc(st.x, y, r, 0, 6.283); ctx.fill(); }
       }
+      const tr = document.getElementById('track'), heroEnd = tr ? tr.offsetHeight - H : 0;
+      for (const pl of planets) {
+        if (!still) pl.dx += pl.vx * dt;
+        const s = pl.cv.width, pad = s, x = wrap(pl.fx * W + pl.dx, W, pad), y = wrap(pl.fy * H - sy * pl.z, H * 2.2, pad);
+        // the big ringed planet belongs to the hero: it fades out as the sections start, so it never sits behind headings
+        const fade = pl.hero ? 1 - Math.min(1, Math.max(0, (sy - heroEnd) / (H * .5))) : 1;
+        if (fade > 0 && y > -pad && y < H + pad) { ctx.globalAlpha = fade; ctx.drawImage(pl.cv, x - s / 2, y - s / 2); ctx.globalAlpha = 1; }
+      }
       for (const k of rocks) {
         if (!still) { k.x += k.vx * dt; k.y += k.vy * dt; k.rot += k.vr * dt; }
-        const pad = k.s * 2, x = wrap(k.x, W, pad), y = wrap(k.y - sy * k.z * .22, H, pad);
+        const pad = k.s * 2, x = wrap(k.x, W, pad), y = wrap(k.y - sy * k.z * .22 * K, H, pad);
         let lx = -.6, ly = -.8, lit = .15;
         if (sun) {
           const dx = sun.x - x, dy = sun.y - y, d = Math.hypot(dx, dy) || 1, c = Math.cos(k.rot), s2 = Math.sin(k.rot);
@@ -1030,20 +1092,6 @@ loop();
         ctx.fillStyle = 'rgba(0,0,0,.3)';
         for (const [cx, cy, cr] of k.craters) { ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.283); ctx.fill(); }
         ctx.restore();
-      }
-      if (!still && !shoot && t > nextShoot) {
-        const dir = Math.random() < .5 ? 1 : -1;
-        shoot = {x: rnd(W * .15, W * .85), y: rnd(-20, H * .35), vx: dir * rnd(650, 950), vy: rnd(220, 380), life: 0};
-        nextShoot = t + rnd(5000, 11000);
-      }
-      if (shoot) {
-        shoot.life += dt; shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt;
-        const a = Math.max(0, 1 - shoot.life / 1.1), ex = shoot.x - shoot.vx * .1, ey = shoot.y - shoot.vy * .1;
-        const g = ctx.createLinearGradient(shoot.x, shoot.y, ex, ey);
-        g.addColorStop(0, `rgba(255,250,230,${a})`); g.addColorStop(1, 'rgba(255,250,230,0)');
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(ex, ey); ctx.stroke();
-        if (shoot.life > 1.1) shoot = null;
       }
       if (!still) requestAnimationFrame(frame);
     }
@@ -1124,8 +1172,7 @@ loop();
       const lines = [
         'New project enquiry from abvisuals.in', '',
         'Name: ' + v('name'), 'Email: ' + v('email'),
-        'For: ' + (picked('need') || '-'), 'Style: ' + (picked('type') || '-'),
-        'Budget: ' + (v('budget') || '-'), 'Needed by: ' + (v('deadline') || '-'), 'Based in: ' + (v('tz') || '-'),
+        'Style: ' + (picked('type') || '-'),
         '', 'The idea:', v('details')
       ], body = lines.join('\n');
       $('viaMail').href = 'mailto:anuragbharti02@gmail.com?subject=' + encodeURIComponent('Project enquiry from ' + v('name')) + '&body=' + encodeURIComponent(body);
