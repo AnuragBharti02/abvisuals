@@ -464,6 +464,28 @@ html{background:#0b0a12}
 /* Let's talk: purple gradient pill */
 .acts a.talk{background:linear-gradient(100deg,#d6c8ff 0%,#a78bfa 45%,#7c3aed 100%);border-color:transparent;color:#0b0a12;font-weight:600;box-shadow:0 6px 22px rgba(124,58,237,.35);transition:filter .2s,box-shadow .2s}
 .acts a.talk:hover{background:linear-gradient(100deg,#d6c8ff 0%,#a78bfa 45%,#7c3aed 100%);color:#0b0a12;filter:brightness(1.08);box-shadow:0 8px 28px rgba(124,58,237,.5)}
+
+/* ===== Services + Process: editorial type (2026-11-29) ===== */
+.head{margin-bottom:clamp(48px,5vw,80px)}
+.svc{border-top:0;gap:clamp(24px,3vw,48px)}
+.svc div,.svc div+div{padding:26px 0 0;border-left:0;border-top:1px solid var(--line);transition:border-color .3s}
+.svc div:hover{border-top-color:var(--yellow)}
+.svc .n,.steps .n{display:block;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;color:var(--yellow);font-variant-numeric:tabular-nums}
+.svc h3{font-size:clamp(19px,1.5vw,23px);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:16px 0 10px;color:var(--ink)}
+.svc p{font-size:15px;line-height:1.65;color:#9a96a6;max-width:26ch}
+
+.two{grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,120px);align-items:start}
+.steps{display:block;border-top:1px solid var(--line)}
+.steps div{display:grid;grid-template-columns:56px 1fr;column-gap:8px;padding:24px 0;border-top:0;border-bottom:1px solid var(--line)}
+.steps .n{grid-row:1 / span 2;padding-top:5px}
+.steps h3{font-size:clamp(18px,1.35vw,21px);font-weight:500;letter-spacing:-.015em;margin:0 0 6px;color:var(--ink)}
+.steps p{font-size:15px;line-height:1.6;color:#9a96a6;margin:0}
+.terms div{grid-template-columns:8.5em 1fr;gap:20px;padding:24px 0;align-items:baseline}
+.terms dt{font:500 11.5px 'Inter Tight',sans-serif;letter-spacing:.12em;color:#8f8b99;padding-top:0}
+.terms dd{font-size:15.5px;line-height:1.55;color:var(--ink)}
+@media (max-width:1100px){.svc{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media (max-width:760px){.svc{grid-template-columns:1fr;gap:0}.svc div{padding:22px 0 26px}.svc p{max-width:none}
+  .terms div{grid-template-columns:1fr;gap:6px;padding:18px 0}.steps div{grid-template-columns:40px 1fr}}
 </style>
 </head>
 <body>
@@ -528,10 +550,9 @@ html{background:#0b0a12}
     </div>
     <dl class="terms">
       <div><dt>Pricing</dt><dd>On request · quote within 24 hours</dd></div>
-      <div><dt>Revisions</dt><dd>2 rounds included</dd></div>
       <div><dt>Formats</dt><dd>Reels 1080×1920 (1:1 and 4:5 on request) · SaaS 1920×1080 or 4K</dd></div>
       <div><dt>Payment</dt><dd>50% to start, 50% on delivery · PayPal, Wise or bank transfer</dd></div>
-      <div><dt>Time zones</dt><dd>All. Replies within 12 hours.</dd></div>
+      <div><dt>Time zones</dt><dd>All · replies within 12 hours</dd></div>
     </dl>
   </div>
 </section>
@@ -1041,7 +1062,6 @@ loop();
                 craters: Array.from({length: 2 + (Math.random() * 2 | 0)}, () => [rnd(-.4, .4) * sz, rnd(-.4, .4) * sz, rnd(.12, .24) * sz])};
       });
     }
- ((v + pad) % (m + 2 * pad) + (m + 2 * pad)) % (m + 2 * pad) - pad;
     const wrap = (v, m, pad) => ((v + pad) % (m + 2 * pad) + (m + 2 * pad)) % (m + 2 * pad) - pad;
     let lastDraw = 0;
     function frame(t) {
