@@ -830,11 +830,22 @@ const cards = WORK.map((w, i) => {
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
   const c = {i, w, title:w.title, v, tex, geo, mat, mesh, rect:null, cw, off:offset, g:vert ? vIdx++ : -1};
   offset += cw + GAP;
-  if (v) v.addEventListener('loadeddata', () => {
-    const va = v.videoWidth / v.videoHeight, ca = cw / RH;
-    mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
-    mat.uniforms.ready.value = 1;
-  });
+  const fit = (iw, ih) => { const va = iw / ih, ca = cw / RH; mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca); };
+  // show the still poster straight away (tiny JPG), then switch to the moving clip once it has a frame
+  let live = false;
+  if (v && w.poster) {
+    new THREE.TextureLoader().load(w.poster, pt => {
+      if (live) { pt.dispose(); return; }
+      pt.colorSpace = THREE.NoColorSpace; pt.minFilter = THREE.LinearFilter; pt.magFilter = THREE.LinearFilter; pt.generateMipmaps = false;
+      fit(pt.image.width, pt.image.height); mat.uniforms.map.value = pt; mat.uniforms.ready.value = 1; c.poster = pt; c.dirty = true;
+    });
+  }
+  const goLive = () => {
+    if (live || !v.videoWidth) return; live = true;
+    fit(v.videoWidth, v.videoHeight); mat.uniforms.map.value = tex; mat.uniforms.ready.value = 1;
+    if (c.poster) { c.poster.dispose(); c.poster = null; }
+  };
+  if (v) { v.addEventListener('loadeddata', goLive); v.addEventListener('playing', goLive); if (v.readyState >= 2) goLive(); }
   return c;
 });
 const TOTAL = offset;
@@ -952,8 +963,9 @@ function loop() {
     else if (!c.mesh.visible && !c.v.paused) c.v.pause();
     if (c.mesh.visible && !c.v.paused) playing = true;
   }
-  if (p === lastP && !playing) return;   // nothing moved and no video frame to show
-  lastP = p;
+  const dirty = cards.some(c => c.dirty);
+  if (p === lastP && !playing && !dirty) return;   // nothing moved and no video frame to show
+  lastP = p; if (dirty) cards.forEach(c => c.dirty = false);
   render();
 }
 loop();
