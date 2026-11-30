@@ -638,6 +638,50 @@ html{background:#0b0a12}
   #introPic{top:132px;height:37vh}
   #intro h2{font-size:24px}#intro li{padding:6px 0}#intro ul{margin-top:10px}#intro .go{margin-top:12px}
 }
+/* work groups (2026-11-30) */
+.deck-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(30px,5vh,56px) 4px 0;border-top:1px solid var(--line)}
+.deck-head:first-child{padding-top:10px;border-top:0}
+.deck-head h3{margin:0;font:900 clamp(26px,2.8vw,44px)/1 'Kanit',sans-serif;text-transform:uppercase;background:linear-gradient(180deg,#fafafb 0%,#c9cbd2 50%,#8d909a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deck-head span{font:500 12px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.deck-head.hide,.deck-group.hide{display:none}
+.deck-group{display:flex;flex-direction:column;gap:clamp(40px,6vh,70px)}
+.deck{gap:clamp(70px,10vh,120px)}
+.deck-group:first-child .deck-head{padding-top:10px;border-top:0}
+.deck-group+.deck-group .deck-head{border-top:1px solid var(--line);padding-top:clamp(30px,5vh,56px)}
+/* work: one card per type, videos slide inside (2026-11-30) */
+.deck{gap:clamp(40px,6vh,70px)}
+.wcard{position:sticky;top:calc(84px + var(--i) * 14px);padding:clamp(22px,2.4vw,34px);border-radius:34px;background:#0e0d16;border:1px solid rgba(244,241,234,.26);box-shadow:0 -24px 60px rgba(0,0,0,.55)}
+.wcard:before{content:"";position:absolute;left:22px;right:22px;top:-11px;height:24px;border:1px solid rgba(244,241,234,.14);border-bottom:0;border-radius:26px 26px 0 0;pointer-events:none}
+.wcard.hide{display:none}
+.wcard header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(18px,2.4vw,36px);margin-bottom:clamp(18px,2.6vh,28px)}
+.wcard .num{font:900 clamp(56px,6vw,104px)/.85 'Kanit',sans-serif;background:linear-gradient(180deg,#fafafb 0%,#c9cbd2 50%,#7d808a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wcard .cat{display:block;font:600 12px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.wcard h3{font:900 clamp(24px,2.4vw,40px)/1 'Kanit',sans-serif;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.wcard .meta p{font-size:15px;line-height:1.5;color:#9a96a6;margin:0}
+.wcard .arrows{display:flex;gap:10px}
+.wcard .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,241,234,.5);background:transparent;color:var(--ink);font-size:17px;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.wcard .arrows button:hover:not(:disabled){background:var(--ink);color:#0b0a12}
+.wcard .arrows button:disabled{opacity:.25;cursor:default}
+.wcard.fits .arrows{visibility:hidden}
+.slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.slider::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:none;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:#15131f;cursor:pointer;margin:0;border:0}
+.wcard.tall .slide{height:min(54vh,520px);aspect-ratio:9/16}
+.wcard.wide .slide{height:min(46vh,440px);aspect-ratio:16/9}
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide:hover video{transform:scale(1.04)}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(rgba(11,10,18,0),rgba(11,10,18,.85));font:600 15px/1.25 'Inter Tight',sans-serif;color:var(--ink)}
+.slide figcaption span{font:500 11.5px 'Inter Tight',sans-serif;color:#b7b2c4}
+.slide figcaption i{font-style:normal;font:600 11px 'Inter Tight',sans-serif;letter-spacing:.14em;color:var(--yellow);margin-top:4px}
+.slide:before{display:none}
+@media (max-width:900px){
+  .wcard{position:relative;top:auto;box-shadow:none}
+  .wcard header{grid-template-columns:auto 1fr;row-gap:14px}
+  .wcard .arrows{grid-column:1 / -1}
+  .wcard .num{font-size:56px}
+  .wcard.tall .slide{height:auto;width:62vw;max-width:300px}
+  .wcard.wide .slide{height:auto;width:82vw}
+}
 </style>
 </head>
 <body>
@@ -691,7 +735,7 @@ html{background:#0b0a12}
   <div class="head">
     <div><span class="eyebrow">01 — Selected work</span><h2>Built to stop the <em>scroll.</em></h2></div>
     <div class="filters" id="filters">
-      <button class="on" data-f="all">ALL</button><button data-f="reel" style="--fc:var(--violet)">REELS</button><button data-f="realestate" style="--fc:var(--mango)">REAL ESTATE</button><button data-f="saas" style="--fc:var(--teal)">SAAS</button>
+      <button class="on" data-f="all">ALL</button><button data-f="reel" style="--fc:var(--violet)">TALKING HEAD</button><button data-f="realestate" style="--fc:var(--mango)">REAL ESTATE</button><button data-f="saas" style="--fc:var(--teal)">SAAS</button>
     </div>
   </div>
   <div class="deck" id="deck"></div>
@@ -839,7 +883,7 @@ const WORK = [
   item('Yeast Protein Explainer',    'reel',       'yeast-protein-explainer'),
   item('Shikanji Protein Reel',      'reel',       'shikanji-protein'),
 ];
-const CAT = {reel:'Short-form reel', realestate:'Real estate', saas:'SaaS animation'};
+const CAT = {reel:'Talking head', realestate:'Real estate', saas:'SaaS animation'};
 const CATC = {reel:'var(--violet)', realestate:'var(--mango)', saas:'var(--teal)'};
 
 const $ = id => document.getElementById(id);
@@ -876,23 +920,43 @@ $('menu').querySelectorAll('a').forEach(a => a.onclick = () => $('menu').classLi
 const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), {threshold:.25});
 const BLURB = {reel:'Hook-first edit for Instagram and Shorts.', realestate:'Walkthrough cut for a property listing.', saas:'Motion design for a product launch.'};
 const deck = $('deck');
-WORK.forEach((w, i) => {
-  const f = document.createElement('article');
-  f.className = 'card ' + (w.cat === 'saas' ? 'wide' : 'tall'); f.dataset.cat = w.cat; f.style.setProperty('--i', i);
-  const prev = w.preview || w.src;
-  f.innerHTML = `<div class="info"><span class="num">${String(i + 1).padStart(2, '0')}</span>`
-    + `<div class="meta"><span class="cat">${CAT[w.cat]}</span><h3>${w.title}</h3><p>${w.note || BLURB[w.cat]}</p></div>`
-    + `<button type="button" class="watch">WATCH <i>▶</i></button></div>`
-    + `<div class="media tile">${prev ? `<video muted loop playsinline preload="none" src="${prev}"${w.poster ? ` poster="${w.poster}"` : ''}></video>` : ''}</div>`;
-  f.onclick = () => openWork(w);
-  deck.appendChild(f);
-  const v = f.querySelector('video'); if (v) io.observe(v);
+const GROUPS = [
+  ['reel', 'Talking head', 'Hook-first reels and ads for Instagram and Shorts.'],
+  ['realestate', 'Real estate', 'Property tours and agent reels edited to sell the space.'],
+  ['saas', 'SaaS', 'Product launches and explainers in motion.']];
+let n = 0;
+GROUPS.forEach(([cat, label, blurb]) => {
+  const list = WORK.filter(w => w.cat === cat); if (!list.length) return;
+  const card = document.createElement('article');
+  card.className = 'wcard ' + (cat === 'saas' ? 'wide' : 'tall'); card.dataset.cat = cat; card.style.setProperty('--i', n);
+  card.innerHTML = `<header><span class="num">${String(++n).padStart(2, '0')}</span>`
+    + `<div class="meta"><span class="cat">${list.length} ${list.length === 1 ? 'video' : 'videos'}</span><h3>${label}</h3><p>${blurb}</p></div>`
+    + `<div class="arrows"><button type="button" class="prev" aria-label="Previous ${label} video">←</button><button type="button" class="next" aria-label="Next ${label} video">→</button></div></header>`
+    + `<div class="slider"></div>`;
+  const slider = card.querySelector('.slider');
+  list.forEach(w => {
+    const f = document.createElement('figure');
+    f.className = 'slide tile';
+    const prev = w.preview || w.src;
+    f.innerHTML = (prev ? `<video muted loop playsinline preload="none" src="${prev}"${w.poster ? ` poster="${w.poster}"` : ''}></video>` : '')
+      + `<figcaption><b>${w.title}</b>${w.note ? `<span>${w.note}</span>` : ''}<i>WATCH ▶</i></figcaption>`;
+    f.onclick = () => openWork(w);
+    slider.appendChild(f);
+    const v = f.querySelector('video'); if (v) io.observe(v);
+  });
+  const go = d => { const s = slider.querySelector('.slide'); if (!s) return; slider.scrollBy({left:d * (s.offsetWidth + 16), behavior:'smooth'}); };
+  card.querySelector('.prev').onclick = () => go(-1); card.querySelector('.next').onclick = () => go(1);
+  const upd = () => { const max = slider.scrollWidth - slider.clientWidth - 2;
+    card.querySelector('.prev').disabled = slider.scrollLeft <= 2; card.querySelector('.next').disabled = slider.scrollLeft >= max;
+    card.classList.toggle('fits', max <= 0); };
+  slider.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); setTimeout(upd, 50);
+  deck.appendChild(card);
 });
 $('filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $('filters').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   const f = b.dataset.f;
-  document.querySelectorAll('#deck .card').forEach(t => t.classList.toggle('hide', f !== 'all' && t.dataset.cat !== f));
+  document.querySelectorAll('#deck .wcard').forEach(t => t.classList.toggle('hide', f !== 'all' && t.dataset.cat !== f));
 });
 
 /* ---------- renderer ---------- */
