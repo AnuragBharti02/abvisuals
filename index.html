@@ -486,36 +486,6 @@ html{background:#0b0a12}
 @media (max-width:1100px){.svc{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
 @media (max-width:760px){.svc{grid-template-columns:1fr;gap:0}.svc div{padding:22px 0 26px}.svc p{max-width:none}
   .terms div{grid-template-columns:1fr;gap:6px;padding:18px 0}.steps div{grid-template-columns:40px 1fr}}
-/* ---------- card tunnel (2026-11-30) ---------- */
-#tunnel{position:relative;height:340vh}
-.tn-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#tnc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tn-in{position:absolute;left:clamp(20px,4.2vw,64px);bottom:clamp(48px,10vh,110px);pointer-events:none;transition:opacity .5s}
-.tn-in,.tn-card{z-index:1}
-.tn-in .eyebrow{margin-bottom:18px}
-.tn-in:before,.tn-card:before{content:"";position:absolute;inset:-90px -140px -90px -120px;z-index:-1;background:radial-gradient(closest-side,rgba(11,10,18,.82),rgba(11,10,18,.55) 55%,rgba(11,10,18,0));pointer-events:none}
-.tn-in h2{font-family:'Unbounded','Inter Tight',sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,60px);line-height:1.08;letter-spacing:-.04em;margin:0;color:var(--ink)}
-.tn-in h2 em{font-style:normal;color:var(--yellow)}
-.tn-in .hint{display:block;margin-top:22px;font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:.12em;color:var(--mid)}
-.tn-card{position:absolute;right:clamp(20px,6vw,110px);top:50%;width:min(360px,30vw);transform:translateY(calc(-50% + 14px));opacity:0;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.tn-card.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-.tn-card .k{display:block;font:500 11.5px 'Inter Tight',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:16px}
-.tn-card h3{font-family:'Unbounded','Inter Tight',sans-serif;font-weight:400;font-size:clamp(24px,2.4vw,38px);line-height:1.1;letter-spacing:-.035em;margin:0 0 12px;color:var(--ink)}
-.tn-card p{font-size:14.5px;line-height:1.6;color:#9a96a6;margin:0 0 26px;min-height:1.6em}
-.tn-card .acts2{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.tn-card .watch{font:600 12px 'Inter Tight',sans-serif;letter-spacing:.1em;color:#0b0a12;background:linear-gradient(100deg,#d6c8ff 0%,#a78bfa 45%,#7c3aed 100%);border:0;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 6px 22px rgba(124,58,237,.3)}
-.tn-card .nav{display:flex;align-items:center;gap:14px;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;color:var(--mid);font-variant-numeric:tabular-nums}
-.tn-card .nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px;transition:border-color .25s}
-.tn-card .nav button:hover{border-color:var(--yellow)}
-.tn-skip{position:absolute;right:clamp(20px,4.2vw,64px);bottom:clamp(48px,10vh,110px);font:500 11.5px 'Inter Tight',sans-serif;letter-spacing:.12em;color:var(--mid);text-decoration:none;transition:opacity .4s}
-.tn-skip:hover{color:var(--ink)}
-@media (max-width:760px){
-  #tunnel{height:300vh}
-  .tn-card{left:20px;right:20px;width:auto;top:auto;bottom:max(46px,5vh);transform:translateY(14px)}
-  .tn-card.on{transform:none}
-  .tn-card .k{margin-bottom:10px}.tn-card p{margin-bottom:18px}
-  .tn-card .acts2{justify-content:space-between}
-}
 /* ---------- opening intro: who / what / how (2026-11-30) ---------- */
 #cross{visibility:hidden}
 #intro{position:absolute;left:50%;top:calc(50% - 7vh);transform:translate(-50%,calc(-50% - var(--iy,0px)));width:min(980px,90vw);z-index:4;text-align:center;transition:opacity .2s linear}
@@ -563,17 +533,19 @@ html{background:#0b0a12}
   #introPic{right:auto;left:50%;bottom:-20vh;height:52vh;transform:translateX(-50%)}#introPic img{opacity:.75}
 }
 @media (max-width:1000px) and (max-height:760px){#introPic{display:none}#intro .who img{display:block}}
-/* client meme in About (2026-11-30) */
-.meme{margin:48px 0 0;max-width:400px;transform:rotate(2deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.meme:hover{transform:rotate(0)}
-.meme figcaption{font:500 15px/1.45 'Inter Tight',sans-serif;color:var(--ink);margin-bottom:12px}
+/* client meme, full page after the hero grid (2026-11-30) */
+#track{height:830vh}
+#lol{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:80px clamp(20px,4.2vw,64px)}
+.meme{margin:0;width:min(760px,100%);text-align:center}
+.meme figcaption{font-family:'Unbounded','Inter Tight',sans-serif;font-weight:400;font-size:clamp(22px,2.6vw,40px);line-height:1.2;letter-spacing:-.03em;color:var(--ink);margin:0 auto 34px;max-width:20em}
 .meme figcaption q{color:var(--yellow)}
-.meme .pic{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(167,139,250,.3);box-shadow:0 18px 50px rgba(0,0,0,.4)}
-.meme img{display:block;width:100%;height:auto}
-.meme .tag{position:absolute;font:600 11px 'Inter Tight',sans-serif;letter-spacing:.12em;padding:6px 11px;border-radius:99px;background:rgba(11,10,18,.78);color:var(--ink);backdrop-filter:blur(6px)}
+.meme .pic{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(167,139,250,.3);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(-1.5deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);max-height:68vh;aspect-ratio:640/627;margin:0 auto}
+.meme .pic:hover{transform:rotate(0)}
+.meme img{display:block;width:100%;height:100%;object-fit:cover}
+.meme .tag{position:absolute;font:600 12px 'Inter Tight',sans-serif;letter-spacing:.12em;padding:8px 14px;border-radius:99px;background:rgba(11,10,18,.78);color:var(--ink);backdrop-filter:blur(6px)}
 .meme .tag.c{left:12%;top:70%}
 .meme .tag.m{left:60%;top:58%;background:linear-gradient(100deg,#d6c8ff,#a78bfa 45%,#7c3aed);color:#0b0a12}
-@media (max-width:760px){.meme{margin-top:36px;max-width:none;transform:none}}
+@media (max-width:760px){#lol{padding:70px 20px}.meme figcaption{margin-bottom:24px}.meme .tag{font-size:10.5px;padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -592,7 +564,7 @@ html{background:#0b0a12}
     <div id="rule"></div>
     <canvas id="gl"></canvas>
     <a id="hint" href="#contact">START A PROJECT &nbsp;→</a>
-    <div id="introPic" aria-hidden="true"><img src="media/anurag-cut.webp" alt="" width="650" height="910" fetchpriority="high"></div>
+    <div id="introPic" aria-hidden="true"><img src="anurag-cut.webp" alt="" width="650" height="910" fetchpriority="high"></div>
     <div id="intro">
       <div class="who"><img src="media/anurag.jpg" alt="Anurag Bharti" width="44" height="44">Hi, I'm Anurag <span>· video editor &amp; motion designer</span></div>
       <h2>I turn raw footage into videos people <em>stop scrolling</em> for.</h2>
@@ -601,7 +573,7 @@ html{background:#0b0a12}
         <li><b>Real estate</b><span><u>Listings that blend in? </u><i>Tours and agent reels edited to sell the space.</i></span></li>
         <li><b>SaaS &amp; startups</b><span><u>Product hard to explain? </u><i>Animated explainers that make it click.</i></span></li>
       </ul>
-      <div class="go"><a class="q" href="#contact">GET A QUOTE IN 24 HOURS</a><a class="w" href="#tunnel">SEE MY WORK ↓</a></div>
+      <div class="go"><a class="q" href="#contact">GET A QUOTE IN 24 HOURS</a><a class="w" href="#work">SEE MY WORK ↓</a></div>
     </div>
     <div id="hello" aria-live="polite"><i class="dot"></i><span data-greet>Hello! I'm online in Gurugram, India.</span></div>
     <header class="top">
@@ -617,23 +589,12 @@ html{background:#0b0a12}
   </main>
 </div>
 
-<section id="tunnel" aria-label="Walk through the work">
-  <div class="tn-stage">
-    <canvas id="tnc" aria-hidden="true"></canvas>
-    <div class="tn-in" id="tnIn"><span class="eyebrow">Step inside</span><h2>Walk through<br>the <em>work.</em></h2><span class="hint">SCROLL ↓</span></div>
-    <a class="tn-skip" id="tnSkip" href="#work">SKIP →</a>
-    <div class="tn-card" id="tnCard" aria-live="polite">
-      <span class="k" id="tnCat"></span>
-      <h3 id="tnTitle"></h3>
-      <p id="tnNote"></p>
-      <div class="acts2">
-        <button class="watch" type="button" id="tnWatch">WATCH WITH SOUND</button>
-        <div class="nav"><button type="button" id="tnPrev" aria-label="Previous video">←</button><span id="tnCount">01 / 08</span><button type="button" id="tnNext" aria-label="Next video">→</button></div>
-      </div>
-    </div>
-  </div>
+<section id="lol" aria-label="A little joke">
+  <figure class="meme">
+        <figcaption>Client: <q>It's just a quick 30&#8209;second edit.</q></figcaption>
+        <div class="pic"><img src="client-meme.jpg" alt="Meme: a confident client shaking hands with a nervous editor" loading="lazy" width="640" height="627"><span class="tag c">CLIENT</span><span class="tag m">ME</span></div>
+      </figure>
 </section>
-
 <section class="sec" id="work" style="--c:var(--yellow)">
   <div class="head">
     <div><span class="eyebrow">01 — Selected work</span><h2>Built to stop the <em>scroll.</em></h2></div>
@@ -645,18 +606,8 @@ html{background:#0b0a12}
   <div class="group" id="gHor"><span class="eyebrow">SaaS animation · 16:9</span><div class="gh" id="listH"></div></div>
 </section>
 
-<section class="sec" id="services" style="--c:var(--yellow)">
-  <div class="head"><div><span class="eyebrow">02 — Services</span><h2>What I <em>make.</em></h2></div></div>
-  <div class="svc">
-    <div><span class="n">01</span><h3>Short-form reels & ads</h3><p>Hook-first edits for Instagram, TikTok and Shorts, cut to hold attention.</p></div>
-    <div><span class="n">02</span><h3>Real estate reels</h3><p>Tours, listings, agent reels and drone footage, edited to sell the space.</p></div>
-    <div><span class="n">03</span><h3>SaaS animation</h3><p>Product explainers and launch videos that make software easy to understand.</p></div>
-    <div><span class="n">04</span><h3>Motion graphics</h3><p>Titles, kinetic captions, graphs and brand animation.</p></div>
-  </div>
-</section>
-
 <section class="sec" id="process" style="--c:var(--yellow)">
-  <div class="head"><div><span class="eyebrow">03 — Process & terms</span><h2>Simple, fast, <em>clear.</em></h2></div></div>
+  <div class="head"><div><span class="eyebrow">02 — Process & terms</span><h2>Simple, fast, <em>clear.</em></h2></div></div>
   <div class="two">
     <div class="steps">
       <div><span class="n">01</span><h3>Brief</h3><p>Footage, references and the goal, by email or WhatsApp.</p></div>
@@ -683,7 +634,7 @@ html{background:#0b0a12}
       </div>
     </figure>
     <div class="intro">
-      <span class="eyebrow">04 — About</span>
+      <span class="eyebrow">03 — About</span>
       <h2>Hook first.<br>Story always.<br><em class="serif">Never boring.</em></h2>
       <p>I'm Anurag Bharti, a video editor and motion designer from Gurugram, India. I turn raw footage into reels, real estate tours and SaaS animations people stop scrolling for.</p>
       <p>I work remotely with brands, creators, agencies and real estate teams in every time zone.</p>
@@ -694,17 +645,13 @@ html{background:#0b0a12}
         <div><span>Pricing</span>On request</div>
       </div>
       <div class="cta"><a class="btn pri" href="#contact">Start a project</a><a class="btn" href="#work">See my work</a></div>
-      <figure class="meme">
-        <figcaption>Client: <q>It's just a quick 30-second edit.</q></figcaption>
-        <div class="pic"><img src="media/client-meme.jpg" alt="Meme: a confident client shaking hands with a nervous editor" loading="lazy" width="640" height="627"><span class="tag c">CLIENT</span><span class="tag m">ME</span></div>
-      </figure>
     </div>
   </div>
 </section>
 
 <section class="sec" id="reviews" style="--c:var(--yellow)" hidden>
   <div class="head">
-    <div><span class="eyebrow">05 — Client reviews</span><h2>Kind <em>words.</em></h2>
+    <div><span class="eyebrow">04 — Client reviews</span><h2>Kind <em>words.</em></h2>
       <p class="lede">Posted by clients from their own Google accounts.</p></div>
     <div class="rev-cta"><div class="avg" id="revAvg" hidden></div><button class="btn pri" id="revBtn" type="button">Leave a review</button></div>
   </div>
@@ -715,7 +662,7 @@ html{background:#0b0a12}
 <section class="sec" id="faq" style="--c:var(--yellow)">
   <div class="faq">
     <div>
-      <span class="eyebrow">06 — Before you ask</span>
+      <span class="eyebrow">05 — Before you ask</span>
       <h2>Good to <em>know.</em></h2>
       <p class="lede">Still curious? Message me on WhatsApp.</p>
     </div>
@@ -733,7 +680,7 @@ html{background:#0b0a12}
 <section class="sec" id="contact" style="--c:var(--yellow)">
   <div class="contact2">
     <div>
-      <span class="eyebrow">07 — Contact</span>
+      <span class="eyebrow">06 — Contact</span>
       <h2>Have footage?<br><em>Let's make it move.</em></h2>
       <p class="lede">Send the raw clips and the idea. I reply within 12 hours with a plan and a quote in your currency.</p>
       <div class="rows">
@@ -769,7 +716,7 @@ html{background:#0b0a12}
 
 <div id="menu" aria-hidden="true">
   <button class="x" type="button" id="menuX">CLOSE</button>
-  <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </div>
 <div id="tl" aria-hidden="true"><span id="tc">00:00:00:00</span><div id="trk"><i id="ph"></i></div></div>
 <div id="cur" aria-hidden="true"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0a0a0b"/></svg><svg class="ir" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6L20 20M8.6 15.4L20 4"/></svg></div>
@@ -997,7 +944,8 @@ function grid(gi) {
 /* ---------- scroll ---------- */
 let target = 0, p = 0;
 const P_END = .8;  // hero ends right after the grid lands; 740vh track keeps the ribbon's original scroll speed
-const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.offsetHeight - innerHeight)) * P_END; };
+const HOLD = () => innerHeight * .9;   // landing screen stays still for the first 0.9 screen of scroll
+const readScroll = () => { const t = $('track'); target = clamp((scrollY - HOLD()) / (t.offsetHeight - innerHeight - HOLD())) * P_END; };
 addEventListener('scroll', readScroll, {passive:true}); readScroll();
 
 /* ---------- pose ---------- */
@@ -1095,274 +1043,6 @@ function loop() {
 }
 loop();
 
-/* ================= card tunnel (2026-11-30) =================
-   A scroll-driven flight through a curved tunnel lined with stills from the
-   work, into a round room. One video at a time is pulled off the wall.      */
-(() => {
-  const sec = $('tunnel'), cv = $('tnc'), stage = sec && sec.querySelector('.tn-stage');
-  if (!sec || !cv) return;
-  const CW = 1.6, CH = 1.0, RT = 3.0, RR = 8.5, ROWS = 8, ROW0 = -2.3, ROWH = 1.15, FLOOR = -3.0;
-  const up = new THREE.Vector3(0, 1, 0);
-  const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
-
-  const tr = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'});
-  tr.setClearColor(0, 0); tr.outputColorSpace = THREE.LinearSRGBColorSpace;
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(58, 1, .05, 120);
-
-  /* ---- the tunnel path, ending at the room's wall ---- */
-  const path = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0, 6), new THREE.Vector3(0, 0, -6), new THREE.Vector3(-1.6, .35, -16),
-    new THREE.Vector3(1.2, 0, -26), new THREE.Vector3(6.5, -.15, -33), new THREE.Vector3(13.5, 0, -37)
-  ], false, 'centripetal');
-  const E = path.getPointAt(1);
-  const dirE = path.getTangentAt(1).setY(0).normalize();
-  const C = E.clone().addScaledVector(dirE, RR); C.y = 0;
-  const thF = Math.atan2(dirE.z, dirE.x);            // the wall straight ahead of the entrance
-  const thIn = thF + Math.PI;                        // the entrance hole
-
-  /* ---- card instances ---- */
-  const mats = [], tiles = [], shades = [];
-  const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), P = new THREE.Vector3();
-  const pushCard = (pos, x, y, z, tile, shade) => {
-    const m = new THREE.Matrix4().makeBasis(x, y, z).setPosition(pos);
-    mats.push(m); tiles.push(...tile); shades.push(shade); return mats.length - 1;
-  };
-  const anyTile = () => { const i = Math.floor(rnd() * 64); return [i % 8, Math.floor(i / 8)]; };
-
-  const L = path.getLength(), NRING = Math.floor(L / 1.75), NA = 16;
-  for (let i = 0; i < NRING; i++) {
-    const u = (i + .5) / NRING;
-    path.getPointAt(u, P);
-    const T = path.getTangentAt(u), R = new THREE.Vector3().crossVectors(T, up).normalize(), U = new THREE.Vector3().crossVectors(R, T);
-    for (let k = 0; k < NA; k++) {
-      const a = (k + (i % 2) * .5) / NA * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
-      Z.copy(R).multiplyScalar(-ca).addScaledVector(U, -sa);                       // facing the axis
-      Y.copy(R).multiplyScalar(-sa).addScaledVector(U, ca).multiplyScalar(ca >= 0 ? 1 : -1);
-      X.crossVectors(Y, Z);
-      const pos = P.clone().addScaledVector(R, ca * RT).addScaledVector(U, sa * RT);
-      pushCard(pos, X.clone(), Y.clone(), Z.clone(), anyTile(), .62 + rnd() * .38);
-    }
-  }
-  const NWALL = Math.round(Math.PI * 2 * RR / 1.75), step = Math.PI * 2 / NWALL;
-  const hole = Math.asin(Math.min(1, (RT + .7) / RR));
-  const slots = new Map();                           // instance id -> work index
-  const slotIds = [];
-  for (let r = 0; r < ROWS; r++) {
-    const y = ROW0 + r * ROWH;
-    for (let m = 0; m < NWALL; m++) {
-      const th = thF + (m + .5 + (r % 2) * .5) * step;
-      let dIn = Math.abs(((th - thIn) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
-      if (dIn < hole && y < RT + .5) continue;
-      const n = new THREE.Vector3(Math.cos(th), 0, Math.sin(th));
-      Z.copy(n).negate(); X.crossVectors(up, Z);
-      const pos = C.clone().addScaledVector(n, RR); pos.y = y;
-      const mm = m >= NWALL / 2 ? m - NWALL : m;    // -N/2..N/2 around the front
-      const isSlot = r === 2 && mm >= -4 && mm < 4 && WORK[mm + 4];
-      const id = pushCard(pos, X.clone(), up.clone(), Z.clone(), isSlot ? [2, mm + 4] : anyTile(), isSlot ? 1 : .55 + rnd() * .4);
-      if (isSlot) { slots.set(id, mm + 4); slotIds[mm + 4] = id; }
-    }
-  }
-
-  const atlas = {value:null};
-  const cardMat = new THREE.ShaderMaterial({
-    transparent:true, premultipliedAlpha:true, depthWrite:true,
-    uniforms:{atlas, ready:{value:0}, far:{value:34}, dim:{value:1}},
-    vertexShader:`attribute vec2 tile;attribute float shade;varying vec2 vUv;varying vec2 vT;varying float vS;varying float vD;
-      void main(){vUv=uv;vT=tile;vS=shade;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-    fragmentShader:`uniform sampler2D atlas;uniform float ready;uniform float far;uniform float dim;varying vec2 vUv;varying vec2 vT;varying float vS;varying float vD;
-      float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-      void main(){vec2 p=(vUv-.5)*vec2(1.6,1.);float d=rb(p,vec2(.8,.5),.07);if(d>0.)discard;
-        vec2 a=vec2((vT.x+.004+vUv.x*.992)/8.,1.-(vT.y+1.-.004-vUv.y*.992)/8.);
-        vec3 c=mix(vec3(.12,.11,.17),texture2D(atlas,a).rgb,ready);
-        float f=1.-smoothstep(far*.3,far,vD);
-        c*=vS*mix(.3,1.,f)*dim;
-        c=mix(c,vec3(.72,.64,1.)*.55,smoothstep(-.014,0.,d)*.45);
-        gl_FragColor=vec4(c*f,f);}`
-  });
-  const geo = new THREE.PlaneGeometry(CW, CH);
-  geo.setAttribute('tile', new THREE.InstancedBufferAttribute(new Float32Array(tiles), 2));
-  geo.setAttribute('shade', new THREE.InstancedBufferAttribute(new Float32Array(shades), 1));
-  const wall = new THREE.InstancedMesh(geo, cardMat, mats.length);
-  mats.forEach((m, i) => wall.setMatrixAt(i, m));
-  wall.frustumCulled = false;
-  scene.add(wall);
-  const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
-  const hideSlot = (j, h) => { wall.setMatrixAt(slotIds[j], h ? ZERO : mats[slotIds[j]]); wall.instanceMatrix.needsUpdate = true; };
-
-  /* soft pool of light on the room floor */
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(RR, 64), new THREE.ShaderMaterial({
-    transparent:true, premultipliedAlpha:true, depthWrite:false,
-    vertexShader:`varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 vP;void main(){float r=length(vP)/${RR.toFixed(1)};float a=.34*exp(-r*r*5.)+.05*(1.-smoothstep(.8,1.,r));
-      vec3 c=mix(vec3(.55,.45,.95),vec3(.92,.88,1.),exp(-r*r*14.));gl_FragColor=vec4(c*a,a);}`
-  }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(C.x, FLOOR, C.z); scene.add(floor);
-
-  /* ---- the pulled-out card (two meshes so one can go back while the next comes out) ---- */
-  const featMat = () => new THREE.ShaderMaterial({
-    transparent:true, premultipliedAlpha:true,
-    uniforms:{map:{value:null}, ready:{value:0}, aspect:{value:1}},
-    vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`uniform sampler2D map;uniform float ready;uniform float aspect;varying vec2 vUv;
-      float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-      void main(){vec2 s=aspect>1.?vec2(aspect,1.):vec2(1.,1./aspect);vec2 p=(vUv-.5)*s;float d=rb(p,s*.5,.045*min(s.x,s.y)*2.);
-        float a=1.-smoothstep(-.004,.002,d);if(a<=0.)discard;
-        vec3 c=mix(vec3(.12,.11,.17),texture2D(map,vUv).rgb,ready);gl_FragColor=vec4(c*a,a);}`
-  });
-  const feats = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), featMat()); m.visible = false; m.renderOrder = 2; scene.add(m); return {mesh:m, j:-1, t:0, to:0}; });
-  const media = {};
-  const getMedia = j => {
-    if (media[j]) return media[j];
-    const w = WORK[j], o = media[j] = {tex:null, vid:null, vtex:null, live:false, aspect:w.cat === 'saas' ? 16 / 9 : 9 / 16};
-    new THREE.TextureLoader().load(w.poster, t => { t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; o.tex = t; o.aspect = t.image.width / t.image.height; need = true; });
-    if (w.preview) {
-      const v = o.vid = document.createElement('video');
-      Object.assign(v, {muted:true, loop:true, playsInline:true, preload:'auto', crossOrigin:'anonymous', src:w.preview});
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-      const go = () => { if (o.live || !v.videoWidth) return; o.vtex = new THREE.VideoTexture(v); o.vtex.colorSpace = THREE.NoColorSpace; o.vtex.minFilter = THREE.LinearFilter; o.vtex.generateMipmaps = false; o.aspect = v.videoWidth / v.videoHeight; o.live = true; need = true; };
-      v.addEventListener('loadeddata', go); v.addEventListener('playing', go);
-    }
-    return o;
-  };
-
-  /* ---- UI ---- */
-  const card = $('tnCard'), tIn = $('tnIn'), skip = $('tnSkip');
-  let cur = -1, auto = 0, hoverUI = false;
-  const pad2 = n => String(n).padStart(2, '0');
-  const show = j => {
-    const w = WORK[j];
-    $('tnCat').textContent = CAT[w.cat]; $('tnTitle').textContent = w.title;
-    $('tnNote').textContent = w.note || ({reel:'Hook-first edit for Instagram and Shorts.', realestate:'Walkthrough cut for a property listing.', saas:'Motion design for a product launch.'})[w.cat];
-    $('tnCount').textContent = `${pad2(j + 1)} / ${pad2(WORK.length)}`;
-  };
-  function feature(j) {
-    if (j === cur) return;
-    feats.forEach(f => { if (f.j === cur) f.to = 0; });           // send the current one home
-    cur = j; auto = performance.now();
-    if (j < 0) return;
-    let f = feats.find(f => f.j === j) || feats.find(f => f.t === 0 && f.to === 0) || feats.find(f => f.to === 0);
-    if (f.j !== j) { if (f.j >= 0) hideSlot(f.j, false); f.j = j; f.t = 0; }
-    f.to = 1; hideSlot(j, true); getMedia(j); show(j); need = true;
-  }
-  const nav = d => feature((cur + d + WORK.length) % WORK.length);
-  $('tnPrev').onclick = () => nav(-1); $('tnNext').onclick = () => nav(1);
-  $('tnWatch').onclick = () => { if (cur >= 0) openWork(WORK[cur]); };
-  card.addEventListener('pointerenter', () => hoverUI = true); card.addEventListener('pointerleave', () => hoverUI = false);
-
-  /* ---- input ---- */
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  let mx = 0, my = 0, smx = 0, smy = 0, hit = null;
-  stage.addEventListener('pointermove', e => {
-    const r = cv.getBoundingClientRect();
-    mx = (e.clientX - r.left) / r.width * 2 - 1; my = -((e.clientY - r.top) / r.height * 2 - 1);
-    hit = null;
-    if (e.target === cv && qs > .78) {
-      ndc.set(mx, my); ray.setFromCamera(ndc, cam);
-      const f = feats.find(f => f.j === cur && f.t > .9);
-      if (f && ray.intersectObject(f.mesh).length) hit = 'feat';
-      else { const h = ray.intersectObject(wall)[0]; if (h && slots.has(h.instanceId)) hit = slots.get(h.instanceId); }
-    }
-    window.__heroHover = hit === 'feat';
-    cv.style.cursor = hit !== null ? 'pointer' : '';
-    need = true;
-  });
-  stage.addEventListener('pointerleave', () => { window.__heroHover = false; hit = null; mx = my = 0; });
-  cv.addEventListener('click', () => { if (hit === 'feat' && cur >= 0) openWork(WORK[cur]); else if (typeof hit === 'number') feature(hit); });
-
-  /* ---- sizing, loading, visibility ---- */
-  let W = 0, H = 0, visible = false, loaded = false, need = true;
-  function size() {
-    W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
-    tr.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); tr.setSize(W, H, false);
-    cam.aspect = W / H; cam.fov = W < 760 ? 70 : 58; cam.updateProjectionMatrix(); need = true;
-  }
-  addEventListener('resize', size); size();
-  const load = () => {
-    if (loaded) return; loaded = true;
-    new THREE.TextureLoader().load(M + 'tunnel-atlas.jpg', t => {
-      t.colorSpace = THREE.NoColorSpace; t.anisotropy = Math.min(8, tr.capabilities.getMaxAnisotropy());
-      t.minFilter = THREE.LinearMipmapLinearFilter; atlas.value = t; cardMat.uniforms.ready.value = 1; need = true;
-    });
-  };
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(); }), {rootMargin:'150% 0px'}).observe(sec);
-  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) { size(); need = true; } }), {rootMargin:'0px'}).observe(sec);
-
-  /* ---- per frame ---- */
-  const eye = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3();
-  const roomEye = E.clone().addScaledVector(dirE, RR * .85); roomEye.y = .15;
-  const roomLook = C.clone().addScaledVector(dirE, RR); roomLook.y = .05;
-  const side = new THREE.Vector3().crossVectors(dirE, up).normalize();
-  const qA = new THREE.Quaternion(), sA = new THREE.Vector3(), pA = new THREE.Vector3();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let qs = 0, last = performance.now();
-  const ease3 = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-
-  function frame(now) {
-    requestAnimationFrame(frame);
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!visible || !W) return;
-    const r = sec.getBoundingClientRect();
-    const q = clamp(-r.top / Math.max(1, r.height - H));
-    const dq = q - qs; qs = Math.abs(dq) < 1e-5 ? q : qs + dq * Math.min(1, dt * 7);
-    smx += (mx - smx) * Math.min(1, dt * 3); smy += (my - smy) * Math.min(1, dt * 3);
-    const moving = Math.abs(q - qs) > 1e-5 || Math.abs(mx - smx) > 1e-3 || Math.abs(my - smy) > 1e-3;
-
-    /* camera: fly the tunnel, then settle in the room */
-    const a = span(qs, 0, .62), u = mix(a, ease(a), .45) * .999;
-    path.getPointAt(u, eye); look.copy(path.getTangentAt(u)).multiplyScalar(4).add(eye);
-    const b = ease(span(qs, .55, .8));
-    eye.lerp(roomEye, b); look.lerp(roomLook, b);
-    look.addScaledVector(side, smx * .9 * b).addScaledVector(up, smy * .5 * b);
-    eye.addScaledVector(up, Math.sin(a * Math.PI * 3) * .12 * (1 - b));
-    cam.position.copy(eye); cam.lookAt(look); cam.updateMatrixWorld();
-
-    /* text */
-    const o = 1 - span(qs, .03, .1);
-    tIn.style.opacity = o; tIn.style.visibility = o < .02 ? 'hidden' : '';
-    skip.style.opacity = 1 - span(qs, .6, .7); skip.style.pointerEvents = qs > .7 ? 'none' : '';
-
-    /* pull a card when we arrive, put it back when we leave */
-    if (qs > .8 && cur < 0) feature(0);
-    if (qs < .74 && cur >= 0) feature(-1);
-    if (cur >= 0 && !reduce && !hoverUI && !document.hidden && now - auto > 6500) nav(1);
-
-    /* animate the pulled cards */
-    const vh = 2 * Math.tan(cam.fov * Math.PI / 360), vw = vh * cam.aspect, mob = W < 760, D = 3.2;
-    const fwd = tmp.set(0, 0, -1).applyQuaternion(cam.quaternion), cR = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion), cU = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
-    let anim = false, vidPlaying = false;
-    for (const f of feats) {
-      if (f.j < 0) continue;
-      const sp = f.to ? 1 / 1.05 : 1 / .8;
-      if (f.t !== f.to) { f.t = f.to ? Math.min(1, f.t + dt * sp) : Math.max(0, f.t - dt * sp); anim = true; }
-      const md = getMedia(f.j), e2 = ease3(f.t);
-      if (f.t === 0 && f.to === 0) { f.mesh.visible = false; hideSlot(f.j, false); if (md.vid) md.vid.pause(); f.j = -1; continue; }
-      const m = f.mesh, U = m.material.uniforms;
-      if (md.live) { U.map.value = md.vtex; U.ready.value = 1; } else if (md.tex) { U.map.value = md.tex; U.ready.value = 1; }
-      U.aspect.value = md.aspect;
-      if (md.vid) { if (f.to && md.vid.paused) md.vid.play().catch(() => {}); if (!md.vid.paused) vidPlaying = true; }
-      /* front pose */
-      let h, w;
-      if (mob) { h = md.aspect < 1 ? .5 * vh * D : .86 * vw * D / md.aspect; w = h * md.aspect; if (w > .86 * vw * D) { w = .86 * vw * D; h = w / md.aspect; } }
-      else { h = md.aspect < 1 ? .72 * vh * D : .5 * vw * D / md.aspect; w = h * md.aspect; if (w > .5 * vw * D) { w = .5 * vw * D; h = w / md.aspect; } }
-      pA.copy(cam.position).addScaledVector(fwd, D).addScaledVector(cR, mob ? 0 : -.17 * vw * D).addScaledVector(cU, mob ? .15 * vh * D : 0);
-      /* wall pose */
-      mats[slotIds[f.j]].decompose(P, qA, sA);
-      m.position.copy(P).lerp(pA, e2).addScaledVector(cU, Math.sin(e2 * Math.PI) * .35);
-      m.quaternion.copy(qA).slerp(cam.quaternion, e2);
-      m.scale.set(mix(CW, w, e2), mix(CH, h, e2), 1);
-      m.visible = true;
-    }
-    card.classList.toggle('on', cur >= 0 && feats.some(f => f.j === cur && f.t > .55));
-    const dimT = cur >= 0 ? .36 : 1, DU = cardMat.uniforms.dim;
-    if (Math.abs(DU.value - dimT) > .002) { DU.value += (dimT - DU.value) * Math.min(1, dt * 4); anim = true; } else DU.value = dimT;
-
-    if (!(need || moving || anim || vidPlaying)) return;
-    need = false;
-    tr.render(scene, cam);
-  }
-  requestAnimationFrame(frame);
-})();
 </script>
 <script>
 /* ===== Timeline concept add-ons: intro, playhead, greeting, cursor ===== */
@@ -1386,7 +1066,7 @@ loop();
   }
 
   /* edit timeline: one coloured clip per section, red playhead follows the scroll */
-  const SECS = [['track', 'INTRO', '--yellow'], ['tunnel', 'WALK-IN', '--yellow'], ['work', 'WORK', '--yellow'], ['services', 'SERVICES', '--yellow'],
+  const SECS = [['track', 'INTRO', '--yellow'], ['work', 'WORK', '--yellow'], 
                 ['process', 'PROCESS', '--yellow'], ['about', 'ABOUT', '--yellow'], ['reviews', 'REVIEWS', '--yellow'], ['faq', 'FAQ', '--yellow'], ['contact', 'CONTACT', '--yellow']];
   const trk = $('trk'), ph = $('ph'), tc = $('tc');
   const clips = SECS.map(([id, label, c]) => {
@@ -1420,7 +1100,7 @@ loop();
   const introEl = $('intro'), trackEl = $('track');
   const fadeIntro = () => {
     if (!introEl || !trackEl) return;
-    const o = 1 - Math.min(1, Math.max(0, scrollY / (innerHeight * .28)));
+    const o = 1 - Math.min(1, Math.max(0, (scrollY - innerHeight * .5) / (innerHeight * .4)));
     introEl.style.opacity = o; introEl.style.setProperty('--iy', (1 - o) * 40 + 'px'); const pic = $('introPic'); if (pic) { pic.style.opacity = o; pic.style.visibility = o < .02 ? 'hidden' : ''; } document.body.classList.toggle('intro-on', o > .02);
     introEl.style.visibility = o < .02 ? 'hidden' : '';
   };
