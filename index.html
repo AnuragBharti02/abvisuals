@@ -873,7 +873,7 @@ import * as THREE from 'three';
 const M = 'media/';
 const item = (title, cat, slug, note) => ({title, cat, note, src:M + slug + '.mp4', preview:M + slug + '-loop.mp4', poster:M + slug + '.jpg'});
 const WORK = [
-  item('Iced Coffee Order',          'reel',       'iced-coffee-order'),
+  {title:'Iced Coffee Order', cat:'reel', src:'iced-coffee-order.mp4', preview:'iced-coffee-order-loop.mp4', poster:'iced-coffee-order.jpg'},   // files sit in the repo's main folder
   item('Luxury Home Tour',           'realestate', 'luxury-home-tour'),
   item('Black Friday Sale Is Live',  'saas',       'black-friday-live'),
   item('Lab Report Explainer',       'reel',       'lab-report-explainer'),
