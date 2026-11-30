@@ -533,7 +533,7 @@ html{background:#0b0a12}
 @media (max-width:1000px){
   #introPic{right:auto;left:50%;top:auto;margin:0;bottom:max(50px,3.5vh);height:min(21.5vh,190px);transform:translateX(-50%)}#introPic img{border-radius:18px}
 }
-@media (max-width:1000px) and (max-height:760px){#introPic{display:none}#intro .who img{display:block}}
+
 /* client meme, full page after the hero grid (2026-11-30) */
 #track{height:830vh}
 #lol{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:80px clamp(20px,4.2vw,64px)}
@@ -613,6 +613,31 @@ html{background:#0b0a12}
 .acts a.talk:hover,#intro .go .q:hover,.btn.pri:hover,.send:hover{filter:brightness(1.1);background:linear-gradient(100deg,#9b7bff 0%,#7c3aed 48%,#c026d3 100%)}
 .acts a.talk i{background:#fff}
 .send{border-radius:999px}
+/* interactive photo + full photo on phones (2026-11-30) */
+#introPic{pointer-events:auto;perspective:1100px;cursor:default}
+#introPic .tilt{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));border-radius:28px}
+#introPic .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--go,0);transition:opacity .4s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.32),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 55%);mix-blend-mode:overlay}
+#introPic .tilt:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(185,162,255,var(--edge,.0)),0 0 60px rgba(139,92,246,calc(var(--edge,0) * .8));transition:box-shadow .4s}
+@media (max-width:1000px){
+  #introPic{left:50%;right:auto;bottom:auto;top:140px;margin:0;height:46vh;width:min(calc(100vw - 40px),520px);aspect-ratio:auto;transform:translateX(-50%)}
+  #introPic img{border-radius:24px;object-position:50% 34%}
+  #introPic .tilt{border-radius:24px}
+  #introPic .tilt:before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:42%;border-radius:0 0 24px 24px;background:linear-gradient(rgba(11,10,18,0),rgba(11,10,18,.78) 60%,#0b0a12);z-index:1;pointer-events:none}
+  #intro{top:auto;bottom:max(96px,11vh);transform:translate(-50%,calc(0px - var(--iy,0px)));width:min(calc(100vw - 40px),520px);text-align:left}
+  #intro .who{display:none}
+  #intro h2{margin:0;font-size:clamp(25px,7vw,34px);text-align:left}
+  #intro ul{grid-template-columns:1fr;gap:0;margin-top:16px}
+  #intro li{padding:9px 0;display:flex;gap:10px;align-items:baseline}
+  #intro li b{margin:0;flex:none;width:9.5em;font-size:10.5px}
+  #intro li span{font-size:13.5px;line-height:1.4}
+  #intro .go{margin-top:18px;justify-content:flex-start}
+  .intro-on #cap{visibility:hidden}
+}
+@media (max-width:1000px) and (max-height:740px){
+  #introPic{top:132px;height:37vh}
+  #intro h2{font-size:24px}#intro li{padding:6px 0}#intro ul{margin-top:10px}#intro .go{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -631,7 +656,7 @@ html{background:#0b0a12}
     <div id="rule"></div>
     <canvas id="gl"></canvas>
     <a id="hint" href="#contact">START A PROJECT &nbsp;→</a>
-    <div id="introPic" aria-hidden="true"><img src="media/anurag.jpg" alt="Anurag Bharti" width="960" height="1280" fetchpriority="high"></div>
+    <div id="introPic"><div class="tilt"><img src="media/anurag.jpg" alt="Anurag Bharti" width="960" height="1280" fetchpriority="high"><i class="glare" aria-hidden="true"></i></div></div>
     <div id="intro">
       <div class="who"><img src="media/anurag.jpg" alt="Anurag Bharti" width="44" height="44">Hi, I'm Anurag <span>· video editor &amp; motion designer</span></div>
       <h2>I turn raw footage into videos people <em>stop scrolling</em> for.</h2>
@@ -1164,6 +1189,41 @@ loop();
     for (const id of ['l1', 'l2']) { const el = $(id); if (el) el.style.opacity = hl; }
   };
   addEventListener('scroll', fadeIntro, {passive:true}); fadeIntro();
+
+  /* landing photo: follows the pointer (or finger) with a 3D tilt and a moving highlight */
+  (() => {
+    const pic = $('introPic'), tilt = pic && pic.querySelector('.tilt'); if (!tilt) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0, over = 0, ov = 0, gx = 50, gy = 30, run = false;
+    const aim = (x, y, inside) => {
+      const r = pic.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / (r.width / 2 + 120)));
+      const dy = Math.max(-1, Math.min(1, (y - (r.top + r.height / 2)) / (r.height / 2 + 120)));
+      tx = dx; ty = dy; over = inside ? 1 : 0;
+      gx = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); gy = Math.max(0, Math.min(100, (y - r.top) / r.height * 100));
+      if (!run) { run = true; requestAnimationFrame(step); }
+    };
+    const step = () => {
+      cx += (tx - cx) * .12; cy += (ty - cy) * .12; ov += (over - ov) * .12;
+      const s = tilt.style;
+      s.setProperty('--ry', (cx * 13).toFixed(2) + 'deg'); s.setProperty('--rx', (-cy * 10).toFixed(2) + 'deg');
+      s.setProperty('--sc', (1 + ov * .025).toFixed(4)); s.setProperty('--go', (.35 + ov * .65).toFixed(3));
+      s.setProperty('--edge', (ov * .55).toFixed(3)); s.setProperty('--gx', gx.toFixed(1) + '%'); s.setProperty('--gy', gy.toFixed(1) + '%');
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(over - ov) > .002) requestAnimationFrame(step); else run = false;
+    };
+    addEventListener('pointermove', e => { if (document.body.classList.contains('intro-on')) aim(e.clientX, e.clientY, pic.contains(e.target)); }, {passive:true});
+    document.addEventListener('pointerleave', () => { tx = ty = 0; over = 0; if (!run) { run = true; requestAnimationFrame(step); } });
+    pic.addEventListener('pointerdown', e => aim(e.clientX, e.clientY, true));
+    pic.addEventListener('pointerup', () => { over = 0; tx = ty = 0; if (!run) { run = true; requestAnimationFrame(step); } });
+    /* phones: tilt with the device when the browser allows it without asking (Android) */
+    addEventListener('deviceorientation', e => {
+      if (e.gamma == null || !document.body.classList.contains('intro-on')) return;
+      const r = pic.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+      gx = 50 + tx * 40; gy = 35 + ty * 35;
+      if (!run) { run = true; requestAnimationFrame(step); }
+    });
+  })();
   addEventListener('scroll', update, {passive:true});
   addEventListener('resize', () => { layout(); update(); });
   addEventListener('load', () => { layout(); update(); });
