@@ -761,6 +761,7 @@ import * as THREE from 'three';
 const M = 'media/';
 const item = (title, cat, slug, note) => ({title, cat, note, src:M + slug + '.mp4', preview:M + slug + '-loop.mp4', poster:M + slug + '.jpg'});
 const WORK = [
+  item('Iced Coffee Order',          'reel',       'iced-coffee-order'),
   item('Luxury Home Tour',           'realestate', 'luxury-home-tour'),
   item('Black Friday Sale Is Live',  'saas',       'black-friday-live'),
   item('Lab Report Explainer',       'reel',       'lab-report-explainer'),
@@ -929,7 +930,7 @@ function resize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
   camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV; camera.updateProjectionMatrix();
   tanH = Math.tan(camera.fov * Math.PI / 360);
-  cols = asp < .9 || vIdx <= 6 ? 3 : 4; rows = 2;
+  cols = asp < .9 || vIdx <= 7 ? 3 : 4;   // 7 tall videos: the 3x2 grid keeps the first six rows = 2;
 }
 addEventListener('resize', resize); resize(); buildPath();
 function grid(gi) {
