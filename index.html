@@ -1682,6 +1682,8 @@ async function start() {
   const trail = document.createElement('canvas'), tctx = trail.getContext('2d');
   const comp = document.createElement('canvas'), cctx = comp.getContext('2d');
   let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 1.5), segs = [], running = false, ready = false, last = null, lastMove = 0, idle = 0;
+  let frameN = 0, deepT = 0;
+  const idleQuiet = () => { const k = (idle % 5.5) / 5.5; return k > .92; };   // just before the next idle swipe starts
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size() {
     const r = wrap.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
@@ -1707,8 +1709,14 @@ async function start() {
       if (k < .5) { const u = k / .5, x = W * (.4 + .2 * u), y = H * (.36 + .04 * Math.sin(u * Math.PI * 2)); if (u < .02) last = null; move(x, y, false); }
     }
     /* slow fade */
-    tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = 'rgba(0,0,0,.022)'; tctx.fillRect(0, 0, W, H);
-    gctx.globalCompositeOperation = 'destination-out'; gctx.fillStyle = 'rgba(0,0,0,.035)'; gctx.fillRect(0, 0, W, H);
+    /* tiny fade steps never reach zero on an 8-bit canvas, which left faint "watermark" smears;
+       a stronger pass every 12 frames clears the leftovers, and everything is wiped once idle */
+    const dt = Math.min(.5, (now - (frameN || now)) / 1000); frameN = now;          // time-based, same speed on every screen
+    const fT = 1 - Math.pow(1 - .022, dt * 60), fG = 1 - Math.pow(1 - .035, dt * 60);
+    deepT += dt; const deep = deepT > .2; if (deep) deepT = 0;
+    tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = `rgba(0,0,0,${deep ? Math.max(fT, .3) : fT})`; tctx.fillRect(0, 0, W, H);
+    gctx.globalCompositeOperation = 'destination-out'; gctx.fillStyle = `rgba(0,0,0,${deep ? Math.max(fG, .4) : fG})`; gctx.fillRect(0, 0, W, H);
+    if (now - lastMove > 2600 && segs.length === 0 && idleQuiet()) { tctx.clearRect(0, 0, W, H); gctx.clearRect(0, 0, W, H); }
     tctx.globalCompositeOperation = 'source-over'; gctx.globalCompositeOperation = 'lighter';
     tctx.lineCap = gctx.lineCap = 'round'; tctx.lineJoin = gctx.lineJoin = 'round';
     for (const s of segs) {
