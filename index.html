@@ -1640,3 +1640,201 @@ async function start() {
 </script>
 </body>
 </html>
+
+<!-- ================= opening: visor glasses intro (2026-12-01) ================= -->
+<style>
+#vIntro{position:fixed;inset:0;z-index:95;background:radial-gradient(70% 60% at 50% 55%,#1b1130 0%,#0b0a12 70%);overflow:hidden;transition:opacity .7s ease}
+#vIntro.out{opacity:0;pointer-events:none}
+#vIntro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vIntro .grain{position:absolute;inset:-50%;opacity:.06;pointer-events:none;mix-blend-mode:overlay;animation:vgrain .9s steps(4) infinite}
+@keyframes vgrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+#vIntro .sub{position:absolute;left:0;right:0;bottom:clamp(60px,12vh,120px);text-align:center;font:500 clamp(11px,1vw,13px) 'Inter Tight',sans-serif;letter-spacing:.32em;color:#b9a2ff;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+#vIntro .sub.on{opacity:1;transform:none}
+#vIntro .skip{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vh,34px);font:500 11px 'Inter Tight',sans-serif;letter-spacing:.18em;color:rgba(244,241,234,.6);background:none;border:1px solid rgba(244,241,234,.25);border-radius:99px;padding:9px 16px;cursor:pointer}
+#vIntro .skip:hover{color:#fff;border-color:rgba(244,241,234,.6)}
+</style>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+
+(async () => {
+  let seen = false; try { seen = sessionStorage.getItem('vIntro') === '1'; } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]nointro\b/.test(location.search)) return;
+  try { sessionStorage.setItem('vIntro', '1'); } catch (e) {}
+
+  const TOOLS = 'PREMIERE PRO  ·  AFTER EFFECTS  ·  CLAUDE  ·  MAGNIFIC  ·  ';
+  const NAME = 'ANURAG BHARTI';
+  const root = document.createElement('div'); root.id = 'vIntro'; root.setAttribute('aria-hidden', 'true');
+  root.innerHTML = '<canvas class="ink"></canvas><canvas class="gl"></canvas><canvas class="grain"></canvas>'
+    + '<div class="sub">VIDEO EDITOR &amp; MOTION DESIGNER · AI-POWERED</div><button class="skip" type="button">SKIP</button>';
+  document.body.appendChild(root);
+  const html = document.documentElement, prevOverflow = html.style.overflow; html.style.overflow = 'hidden';
+  const ink = root.querySelector('.ink'), glc = root.querySelector('.gl'), sub = root.querySelector('.sub');
+
+  /* film grain, drawn once */
+  { const g = root.querySelector('.grain'); g.width = 256; g.height = 256; const c = g.getContext('2d'), d = c.createImageData(256, 256);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    c.putImageData(d, 0, 0); g.style.imageRendering = 'pixelated'; g.style.width = '200%'; g.style.height = '200%'; }
+
+  try { await Promise.race([document.fonts.load('900 100px Kanit'), new Promise(r => setTimeout(r, 900))]); } catch (e) {}
+
+  let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 1.5);
+  const ease = t => t * t * (3 - 2 * t), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), span = (t, a, b) => clamp((t - a) / (b - a));
+  const outE = t => 1 - (1 - t) ** 3, inOut = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+
+  /* ---------- name, revealed through spreading ink blobs ---------- */
+  const ictx = ink.getContext('2d');
+  let lines, fs, blobs = [];
+  function layoutName() {
+    ink.width = W * DPR; ink.height = H * DPR; ictx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const one = W / H > 1.1;
+    lines = one ? [NAME] : ['ANURAG', 'BHARTI'];
+    fs = 200; ictx.font = `900 ${fs}px Kanit, sans-serif`;
+    const widest = Math.max(...lines.map(l => ictx.measureText(l).width));
+    fs = Math.min(fs * (W * .9) / widest, H * (one ? .26 : .17));
+    blobs = [];
+    const cy = H * (one ? .5 : .5), half = fs * lines.length * .5;
+    for (let i = 0; i < 22; i++) {
+      blobs.push({x: W * (.06 + Math.random() * .88), y: cy - half + Math.random() * half * 2, r: fs * (.5 + Math.random() * .9),
+        d: Math.random() * .7, k: Array.from({length: 7}, () => .7 + Math.random() * .5), a: Math.random() * 6.28});
+    }
+  }
+  function drawName(t, dim) {
+    ictx.clearRect(0, 0, W, H);
+    ictx.font = `900 ${fs}px Kanit, sans-serif`; ictx.textAlign = 'center'; ictx.textBaseline = 'middle';
+    const lh = fs * .98, y0 = H / 2 - (lines.length - 1) * lh / 2;
+    const grad = ictx.createLinearGradient(0, y0 - fs / 2, 0, y0 + (lines.length - 1) * lh + fs / 2);
+    grad.addColorStop(0, '#fbfbfd'); grad.addColorStop(.5, '#cfd0d8'); grad.addColorStop(1, '#7f828d');
+    /* blurred ghost before the ink arrives */
+    ictx.save(); ictx.globalAlpha = .22 * (1 - span(t, .9, 1.6)); ictx.filter = 'blur(18px)'; ictx.fillStyle = '#d8d0ff';
+    lines.forEach((l, i) => ictx.fillText(l, W / 2, y0 + i * lh)); ictx.restore();
+    /* ink mask */
+    ictx.save();
+    ictx.beginPath();
+    for (const b of blobs) {
+      const g = outE(span(t, .15 + b.d, 1.25 + b.d)); if (g <= 0) continue;
+      const r = b.r * g;
+      for (let s = 0; s <= 28; s++) {
+        const a = s / 28 * Math.PI * 2, kk = b.k[s % 7] * (1 + .08 * Math.sin(a * 3 + b.a + t * 2));
+        const px = b.x + Math.cos(a) * r * kk, py = b.y + Math.sin(a) * r * kk * .8;
+        s ? ictx.lineTo(px, py) : ictx.moveTo(px, py);
+      }
+      ictx.closePath();
+    }
+    ictx.clip();
+    ictx.globalAlpha = dim; ictx.fillStyle = grad;
+    lines.forEach((l, i) => ictx.fillText(l, W / 2, y0 + i * lh));
+    ictx.restore();
+  }
+
+  /* ---------- 3D visor ---------- */
+  const renderer = new THREE.WebGLRenderer({canvas:glc, antialias:true, alpha:true});
+  renderer.setClearColor(0, 0); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  const cam = new THREE.PerspectiveCamera(32, W / H, .1, 100);
+  scene.add(new THREE.AmbientLight(0xffffff, .25));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 3, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xb48cff, 3); rim.position.set(-4, 1, -3); scene.add(rim);
+
+  /* lens outline: one wide wraparound shield with a nose cut-out */
+  const shape = new THREE.Shape();
+  shape.moveTo(-2.0, .34);
+  shape.bezierCurveTo(-1.2, .52, 1.2, .52, 2.0, .34);
+  shape.bezierCurveTo(2.16, .3, 2.2, .04, 2.1, -.12);
+  shape.bezierCurveTo(1.9, -.42, 1.0, -.5, .5, -.46);
+  shape.bezierCurveTo(.3, -.44, .24, -.2, 0, -.14);
+  shape.bezierCurveTo(-.24, -.2, -.3, -.44, -.5, -.46);
+  shape.bezierCurveTo(-1.0, -.5, -1.9, -.42, -2.1, -.12);
+  shape.bezierCurveTo(-2.2, .04, -2.16, .3, -2.0, .34);
+  const R = 2.25;
+  const bend = geo => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = x / R, rr = R + z;
+      p.setXYZ(i, rr * Math.sin(a), p.getY(i), rr * Math.cos(a) - R); } geo.computeVertexNormals(); return geo; };
+  const lensGeo = bend(new THREE.ExtrudeGeometry(shape, {depth:.05, bevelEnabled:true, bevelThickness:.025, bevelSize:.025, bevelSegments:4, curveSegments:48, steps:1}));
+  lensGeo.translate(0, 0, -.05);
+  const lens = new THREE.Mesh(lensGeo, new THREE.MeshPhysicalMaterial({color:0x2a1456, emissive:0x2b0d66, emissiveIntensity:.55, roughness:.08, metalness:.35,
+    clearcoat:1, clearcoatRoughness:.05, transparent:true, opacity:.94, envMapIntensity:1.4}));
+  /* frame rim along the top edge */
+  const topPts = []; for (let i = 0; i <= 40; i++) { const x = -2.0 + i / 40 * 4.0, y = .34 + .18 * Math.sin(i / 40 * Math.PI) * .9 + .045, a = x / R;
+    topPts.push(new THREE.Vector3((R + .02) * Math.sin(a), y, (R + .02) * Math.cos(a) - R)); }
+  const rimBar = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(topPts), 80, .045, 10), new THREE.MeshPhysicalMaterial({color:0x1a1426, roughness:.25, metalness:.9, clearcoat:1}));
+  /* arms curving back */
+  const armMat = new THREE.MeshPhysicalMaterial({color:0x6d28d9, emissive:0x2a0b5c, emissiveIntensity:.8, roughness:.2, metalness:.3, clearcoat:1});
+  const arm = s => { const a = s * 2.05 / R, x0 = R * Math.sin(a), z0 = R * Math.cos(a) - R;
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(x0, .12, z0), new THREE.Vector3(x0 + s * .12, .14, z0 - .5), new THREE.Vector3(x0 + s * .02, .1, z0 - 1.3), new THREE.Vector3(x0 - s * .1, -.05, z0 - 1.7)]);
+    return new THREE.Mesh(new THREE.TubeGeometry(c, 40, .06, 10), armMat); };
+  /* LED dot-matrix screen on the lens */
+  const LW = 220, LH = 34, CELL = 4;
+  const strip = document.createElement('canvas'), sctx = strip.getContext('2d');
+  sctx.font = `800 26px Kanit, sans-serif`; const tw = Math.ceil(sctx.measureText(TOOLS).width);
+  strip.width = tw * 2; strip.height = LH; sctx.font = `800 26px Kanit, sans-serif`; sctx.fillStyle = '#fff'; sctx.textBaseline = 'middle';
+  sctx.fillText(TOOLS, 0, LH / 2 + 1); sctx.fillText(TOOLS, tw, LH / 2 + 1);
+  const win = document.createElement('canvas'); win.width = LW; win.height = LH; const wctx = win.getContext('2d', {willReadFrequently:true});
+  const led = document.createElement('canvas'); led.width = LW * CELL; led.height = LH * CELL; const lctx = led.getContext('2d');
+  const ledTex = new THREE.CanvasTexture(led); ledTex.colorSpace = THREE.SRGBColorSpace; ledTex.anisotropy = 4;
+  /* subdivide so it bends smoothly */
+  const ledPlane = new THREE.PlaneGeometry(3.5, .52, 64, 1); ledPlane.translate(0, .06, .035); bend(ledPlane);
+  const ledMesh = new THREE.Mesh(ledPlane, new THREE.MeshBasicMaterial({map:ledTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
+  let ledOff = 0;
+  function drawLed(dt, on) {
+    ledOff = (ledOff + dt * 70) % tw;
+    wctx.clearRect(0, 0, LW, LH); wctx.drawImage(strip, -Math.floor(ledOff), 0);
+    const d = wctx.getImageData(0, 0, LW, LH).data;
+    lctx.clearRect(0, 0, led.width, led.height);
+    for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
+      const v = d[(y * LW + x) * 4 + 3] / 255;
+      if (v > .45 && on > 0) { lctx.fillStyle = `rgba(214,196,255,${(.7 + .3 * v) * on})`; }
+      else lctx.fillStyle = 'rgba(167,139,250,.12)';
+      lctx.fillRect(x * CELL + .6, y * CELL + .6, CELL - 1.2, CELL - 1.2);
+    }
+    ledTex.needsUpdate = true;
+  }
+  const visor = new THREE.Group(); visor.add(lens, rimBar, arm(1), arm(-1), ledMesh); scene.add(visor);
+  /* soft glow behind */
+  const gc = document.createElement('canvas'); gc.width = gc.height = 256; { const c = gc.getContext('2d'), g = c.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(150,100,255,.38)'); g.addColorStop(.35, 'rgba(124,58,237,.16)'); g.addColorStop(.7, 'rgba(124,58,237,.04)'); g.addColorStop(1, 'rgba(124,58,237,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); }
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
+  glow.position.z = -1.2;   // not added: the backdrop gradient already glows
+
+  function size() {
+    W = innerWidth; H = innerHeight; renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
+    cam.aspect = W / H; const fitW = 4.6 / .72, dist = Math.max(5.6, fitW / (2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect));
+    cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); layoutName();
+  }
+  size(); addEventListener('resize', size);
+
+  /* ---------- timeline ---------- */
+  let start = performance.now(), last = start, done = false, exitAt = Infinity;
+  const finish = () => { if (exitAt !== Infinity) return; exitAt = (performance.now() - start) / 1000; };
+  root.querySelector('.skip').onclick = finish;
+  const skipKeys = e => { if (['Escape', 'Enter', ' ', 'ArrowDown', 'PageDown'].includes(e.key)) finish(); };
+  addEventListener('keydown', skipKeys); addEventListener('wheel', finish, {passive:true}); addEventListener('touchmove', finish, {passive:true});
+  root.addEventListener('click', e => { if (e.target === root || e.target === glc) finish(); });
+
+  function frame(now) {
+    if (done) return;
+    const t = (now - start) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+    const xs = exitAt === Infinity ? 4.6 : Math.min(4.6, exitAt);        // exit starts at 4.6 s, or right away when skipped
+    const fin = outE(span(t, .9, 2.3)), ex = inOut(span(t, xs, xs + .9));
+    visor.position.set(0, mix(-.6, -.05, fin) + Math.sin(t * 1.6) * .04 * (1 - ex), mix(-22, 0, fin) + ex * 6);
+    visor.rotation.set(mix(.5, .08, fin) + Math.sin(t * 1.3) * .03, mix(-2.6, -.12, fin) + Math.sin(t * .9) * .1 + ex * Math.PI * 1.6, mix(.25, 0, fin));
+    visor.visible = t > .85;
+    drawLed(dt, span(t, 2.0, 2.4));
+    /* name dims a little when the visor is in front */
+    drawName(t, 1 - .45 * fin + .45 * ex);
+    sub.classList.toggle('on', t > 2.4 && ex < .3);
+    renderer.render(scene, cam);
+    if (t >= xs + .35) root.classList.add('out');
+    if (t >= xs + 1.05) { done = true; setTimeout(cleanup, 50); return; }
+    requestAnimationFrame(frame);
+  }
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function cleanup() {
+    html.style.overflow = prevOverflow;
+    removeEventListener('keydown', skipKeys); removeEventListener('wheel', finish); removeEventListener('touchmove', finish); removeEventListener('resize', size);
+    renderer.dispose(); pmrem.dispose(); root.remove();
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
