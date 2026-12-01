@@ -710,15 +710,15 @@ footer.end .credit{opacity:.55}footer.end .credit a{color:inherit;text-decoratio
 #introPic.mask-hero{position:absolute;z-index:2;top:auto;bottom:0;right:auto;margin:0;height:84vh;aspect-ratio:auto;width:calc(84vh * 16 / 9);left:calc(70vw - 84vh * 16 / 18);transform:none;perspective:none;pointer-events:auto;cursor:crosshair}
 #introPic.mask-hero:before{display:none}
 #introPic.mask-hero .stack{position:absolute;inset:0;will-change:transform}
+#introPic.mask-hero .stack canvas.glowtrail{mix-blend-mode:screen}
 #introPic.mask-hero .stack img,#introPic.mask-hero .stack canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;display:block}
-#introPic.mask-hero .stack:after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#090707 0%,rgba(9,7,7,.85) 14%,rgba(9,7,7,0) 34%,rgba(9,7,7,0) 80%,#090707 100%),linear-gradient(180deg,#090707 0%,rgba(9,7,7,0) 16%,rgba(9,7,7,0) 72%,#090707 100%)}
+#introPic.mask-hero .stack{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
+#introPic.mask-hero .stack img{filter:drop-shadow(0 0 40px rgba(239,43,58,.22))}
 #introPic.mask-hero .scrib{position:absolute;right:4%;top:40%;transform:rotate(-6deg);font:400 clamp(26px,2.6vw,46px)/1.05 'Permanent Marker',cursive;color:rgba(255,255,255,.08);letter-spacing:.02em;pointer-events:none;text-align:right}
 #introPic.mask-hero .hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font:600 10.5px 'Inter Tight',sans-serif;letter-spacing:.3em;color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .6s;white-space:nowrap}
 #introPic.mask-hero.used .hint{opacity:0}
 @media (max-width:1000px){
   #introPic.mask-hero{top:0;height:66vh;width:calc(66vh * 16 / 9);left:50%;transform:translateX(-50%)}
-  #introPic.mask-hero .stack:after{background:linear-gradient(180deg,rgba(9,7,7,.55) 0%,rgba(9,7,7,0) 22%,rgba(9,7,7,0) 58%,#090707 96%)}
   #introPic.mask-hero .scrib{display:none}
   #introPic.mask-hero .hint{bottom:30%}
 }
@@ -751,7 +751,7 @@ footer.end .credit{opacity:.55}footer.end .credit a{color:inherit;text-decoratio
     <div id="rule"></div>
     <canvas id="gl"></canvas>
     <a id="hint" href="#contact">START A PROJECT &nbsp;→</a>
-    <div id="introPic" class="mask-hero" aria-label="Anurag Bharti, behind the mask"><div class="stack"><img class="m" src="hero-mask.jpg" alt="Anurag Bharti in a red hero mask" width="1920" height="1080" fetchpriority="high"><canvas class="rv" aria-hidden="true"></canvas></div><div class="scrib" aria-hidden="true">WITH GREAT EDITS<br>COMES GREAT<br>RETENTION</div><span class="hint" aria-hidden="true">MOVE TO UNMASK</span></div>
+    <div id="introPic" class="mask-hero" aria-label="Anurag Bharti, behind the mask"><div class="stack"><img class="m" src="hero-mask.webp" alt="Anurag Bharti in a red hero mask" width="1920" height="1080" fetchpriority="high"><canvas class="rv" aria-hidden="true"></canvas></div><div class="scrib" aria-hidden="true">WITH GREAT EDITS<br>COMES GREAT<br>RETENTION</div><span class="hint" aria-hidden="true">MOVE TO UNMASK</span></div>
     <div id="intro">
       <div class="who"><img src="media/anurag.jpg" alt="Anurag Bharti" width="44" height="44">Hi, I'm Anurag <span>· video editor &amp; motion designer</span></div>
       <div class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><b>AI-POWERED</b><span>video editor &amp; motion designer · faster edits, sharper motion</span></div>
@@ -1671,53 +1671,77 @@ async function start() {
 </html>
 
 <script>
-/* behind the mask: the real face shows through a soft trail wherever the pointer or finger moves */
+/* behind the mask (v3, matches the reference): a soft paint smear follows the cursor path, builds up when you
+   go over the same spot, has grainy speckled edges, fades slowly, and leaves a red glowing streak behind the head */
 (() => {
   const wrap = document.getElementById('introPic'); if (!wrap || !wrap.classList.contains('mask-hero')) return;
-  const cv = wrap.querySelector('canvas.rv'), ctx = cv.getContext('2d');
-  const real = new Image(); real.src = 'hero-real.jpg';
+  const stack = wrap.querySelector('.stack'), cv = wrap.querySelector('canvas.rv'), ctx = cv.getContext('2d');
+  const glow = document.createElement('canvas'); glow.className = 'glowtrail'; glow.setAttribute('aria-hidden', 'true'); stack.insertBefore(glow, stack.firstChild);
+  const gctx = glow.getContext('2d');
+  const real = new Image(); real.src = 'hero-real.webp';
   const trail = document.createElement('canvas'), tctx = trail.getContext('2d');
   const comp = document.createElement('canvas'), cctx = comp.getContext('2d');
-  let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 1.5), pts = [], running = false, ready = false, idleT = 0, lastMove = 0;
+  let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 1.5), segs = [], running = false, ready = false, last = null, lastMove = 0, idle = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size() {
     const r = wrap.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
-    [cv, trail, comp].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
-    tctx.setTransform(DPR, 0, 0, DPR, 0, 0); cctx.setTransform(1, 0, 0, 1, 0, 0);
+    [cv, trail, comp, glow].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
+    tctx.setTransform(DPR, 0, 0, DPR, 0, 0); gctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     kick();
   }
   function cover(img, c, w, h) { const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
     c.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh); }
-  function addPoint(x, y) { pts.push({x, y, r: Math.max(W, H) * (W < 700 ? .11 : .075), life: 1}); lastMove = performance.now(); wrap.classList.add('used'); kick(); }
+  const brush = () => Math.max(W, H) * (W < 700 ? .085 : .062);
+  function move(x, y, user) {
+    if (last && Math.hypot(x - last.x, y - last.y) > W * .25) last = null;      // a jump starts a new stroke
+    segs.push({x0: last ? last.x : x, y0: last ? last.y : y, x1: x, y1: y, w: brush() * (.85 + Math.random() * .3)});
+    last = {x, y};
+    if (user) { lastMove = performance.now(); wrap.classList.add('used'); }
+    kick();
+  }
   function kick() { if (!running && ready) { running = true; requestAnimationFrame(step); } }
   function step(now) {
-    /* when nobody is moving, drift a slow reveal across the face now and then */
-    if (!reduce && now - lastMove > 3500) {
-      idleT += 1 / 60;
-      const k = (idleT % 6) / 6;
-      if (k < .45) { const a = k / .45 * Math.PI * 2; pts.push({x: W * .5 + Math.cos(a) * W * .06, y: H * .42 + Math.sin(a) * H * .12, r: Math.max(W, H) * (W < 700 ? .09 : .06), life: .7}); }
+    /* nobody moving: every few seconds a slow swipe across the eyes, like a hand wiping the mask */
+    if (!reduce && now - lastMove > 3200) {
+      idle += 1 / 60; const k = (idle % 5.5) / 5.5;
+      if (k < .5) { const u = k / .5, x = W * (.4 + .2 * u), y = H * (.36 + .04 * Math.sin(u * Math.PI * 2)); if (u < .02) last = null; move(x, y, false); }
     }
-    tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = 'rgba(0,0,0,.06)'; tctx.fillRect(0, 0, W, H);
-    tctx.globalCompositeOperation = 'source-over';
-    for (const p of pts) {
-      const g = tctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      g.addColorStop(0, `rgba(0,0,0,${.9 * p.life})`); g.addColorStop(.55, `rgba(0,0,0,${.55 * p.life})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-      tctx.fillStyle = g; tctx.beginPath(); tctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); tctx.fill();
+    /* slow fade */
+    tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = 'rgba(0,0,0,.022)'; tctx.fillRect(0, 0, W, H);
+    gctx.globalCompositeOperation = 'destination-out'; gctx.fillStyle = 'rgba(0,0,0,.035)'; gctx.fillRect(0, 0, W, H);
+    tctx.globalCompositeOperation = 'source-over'; gctx.globalCompositeOperation = 'lighter';
+    tctx.lineCap = gctx.lineCap = 'round'; tctx.lineJoin = gctx.lineJoin = 'round';
+    for (const s of segs) {
+      /* soft smear */
+      tctx.filter = 'blur(7px)'; tctx.strokeStyle = 'rgba(0,0,0,.4)'; tctx.lineWidth = s.w;
+      tctx.beginPath(); tctx.moveTo(s.x0, s.y0); tctx.lineTo(s.x1, s.y1); tctx.stroke();
+      tctx.filter = 'blur(2px)'; tctx.strokeStyle = 'rgba(0,0,0,.35)'; tctx.lineWidth = s.w * .55;
+      tctx.beginPath(); tctx.moveTo(s.x0, s.y0); tctx.lineTo(s.x1, s.y1); tctx.stroke();
+      /* grainy speckles along the edges */
+      tctx.filter = 'none'; tctx.fillStyle = 'rgba(0,0,0,.7)';
+      for (let i = 0; i < 6; i++) { const t = Math.random(), a = Math.random() * Math.PI * 2, d = s.w * (.35 + Math.random() * .45);
+        const x = s.x0 + (s.x1 - s.x0) * t + Math.cos(a) * d, y = s.y0 + (s.y1 - s.y0) * t + Math.sin(a) * d;
+        tctx.beginPath(); tctx.arc(x, y, .6 + Math.random() * 2.2, 0, Math.PI * 2); tctx.fill(); }
+      /* red light streak on the background */
+      gctx.filter = 'blur(16px)'; gctx.strokeStyle = 'rgba(239,43,58,.2)'; gctx.lineWidth = s.w * 1.7;
+      gctx.beginPath(); gctx.moveTo(s.x0, s.y0); gctx.lineTo(s.x1, s.y1); gctx.stroke();
     }
-    pts = [];
+    tctx.filter = gctx.filter = 'none';
+    segs = [];
     cctx.globalCompositeOperation = 'source-over'; cctx.clearRect(0, 0, comp.width, comp.height);
     cctx.save(); cctx.scale(DPR, DPR); cover(real, cctx, W, H); cctx.restore();
     cctx.globalCompositeOperation = 'destination-in'; cctx.drawImage(trail, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(comp, 0, 0);
-    const busy = reduce ? now - lastMove < 2500 : true;
-    if (busy && document.body.classList.contains('intro-on')) requestAnimationFrame(step); else running = false;
+    if (document.body.classList.contains('intro-on') && !(reduce && now - lastMove > 3000)) requestAnimationFrame(step); else running = false;
   }
-  const at = (cx, cy) => { const r = wrap.getBoundingClientRect(); addPoint(cx - r.left, cy - r.top); };
+  const at = (cx, cy) => { const r = wrap.getBoundingClientRect(); move(cx - r.left, cy - r.top, true); };
   wrap.addEventListener('pointermove', e => at(e.clientX, e.clientY), {passive: true});
-  wrap.addEventListener('pointerdown', e => at(e.clientX, e.clientY), {passive: true});
+  wrap.addEventListener('pointerleave', () => { last = null; });
   wrap.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) at(t.clientX, t.clientY); }, {passive: true});
+  wrap.addEventListener('touchend', () => { last = null; });
   addEventListener('resize', size);
   addEventListener('scroll', () => { if (document.body.classList.contains('intro-on')) kick(); }, {passive: true});
-  real.decode ? real.decode().then(() => { ready = true; size(); }).catch(() => {}) : (real.onload = () => { ready = true; size(); });
+  const go = () => { ready = true; size(); };
+  real.complete && real.naturalWidth ? go() : real.addEventListener('load', go);
 })();
 </script>
