@@ -800,6 +800,14 @@ footer.end .credit{opacity:.55}footer.end .credit a{color:inherit;text-decoratio
 </style>
 </head>
 <body>
+<script>
+/* always open on the landing: ignore a leftover #section in the address and the browser's remembered scroll (2026-12-02) */
+(() => { try { history.scrollRestoration = 'manual'; } catch (e) {}
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const top = () => window.scrollTo(0, 0); top();
+  addEventListener('DOMContentLoaded', top); addEventListener('load', () => { top(); setTimeout(top, 60); });
+  addEventListener('pageshow', e => { if (e.persisted) top(); }); })();
+</script>
 <div id="aurora" aria-hidden="true"><i></i></div>
 <canvas id="space" aria-hidden="true"></canvas>
 <div id="render" aria-hidden="true"><div class="box"><div class="rt"><span>Rendering abvisuals.in…</span><span id="rpc">0%</span></div><div class="bar"><i id="rbar"></i></div><div class="rs">H.264 · 1080×1920 · 25 FPS · BT.709</div></div></div>
@@ -845,7 +853,7 @@ footer.end .credit{opacity:.55}footer.end .credit a{color:inherit;text-decoratio
   <div class="head">
     <div><span class="eyebrow">01 — Selected work</span><h2>Built to stop the <em>scroll.</em></h2></div>
     <div class="filters" id="filters">
-      <button class="on" data-f="all">ALL</button><button data-f="reel" style="--fc:var(--violet)">TALKING HEAD</button><button data-f="realestate" style="--fc:var(--mango)">REAL ESTATE</button><button data-f="saas" style="--fc:var(--teal)">SAAS</button>
+      <button class="on" data-f="all">ALL</button><button data-f="reel" style="--fc:var(--violet)">TALKING HEAD</button><button data-f="explainer" style="--fc:var(--blue)">VISUAL EXPLAINER</button><button data-f="realestate" style="--fc:var(--mango)">REAL ESTATE</button><button data-f="saas" style="--fc:var(--teal)">SAAS</button>
     </div>
   </div>
   <div class="deck" id="deck"></div>
@@ -984,6 +992,8 @@ const M = 'media/';
 const item = (title, cat, slug, note) => ({title, cat, note, src:M + slug + '.mp4', preview:M + slug + '-loop.mp4', poster:M + slug + '.jpg'});
 const WORK = [
   {title:'Iced Coffee Order', cat:'reel', src:'iced-coffee-order.mp4', preview:'iced-coffee-order-loop.mp4', poster:'iced-coffee-order.jpg'},   // files sit in the repo's main folder
+  {title:'Multivitamin', cat:'explainer', src:'gap-plate-explainer.mp4', preview:'gap-plate-explainer-loop.mp4', poster:'gap-plate-explainer.jpg'},
+  {title:'WHEY vs YEAST', cat:'explainer', src:'cell-to-scoop-explainer.mp4', preview:'cell-to-scoop-explainer-loop.mp4', poster:'cell-to-scoop-explainer.jpg'},
   item('Luxury Home Tour',           'realestate', 'luxury-home-tour'),
   item('Black Friday Sale Is Live',  'saas',       'black-friday-live'),
   item('Lab Report Explainer',       'reel',       'lab-report-explainer'),
@@ -993,8 +1003,8 @@ const WORK = [
   item('Yeast Protein Explainer',    'reel',       'yeast-protein-explainer'),
   item('Shikanji Protein Reel',      'reel',       'shikanji-protein'),
 ];
-const CAT = {reel:'Talking head', realestate:'Real estate', saas:'SaaS animation'};
-const CATC = {reel:'var(--violet)', realestate:'var(--mango)', saas:'var(--teal)'};
+const CAT = {reel:'Talking head', explainer:'Visual explainer', realestate:'Real estate', saas:'SaaS animation'};
+const CATC = {reel:'var(--violet)', explainer:'var(--blue)', realestate:'var(--mango)', saas:'var(--teal)'};
 
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -1028,10 +1038,11 @@ $('menu').querySelectorAll('a').forEach(a => a.onclick = () => $('menu').classLi
 
 /* ---------- work grid (below the hero) ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), {threshold:.25});
-const BLURB = {reel:'Hook-first edit for Instagram and Shorts.', realestate:'Walkthrough cut for a property listing.', saas:'Motion design for a product launch.'};
+const BLURB = {reel:'Hook-first edit for Instagram and Shorts.', explainer:'Animated explainer that makes the idea click.', realestate:'Walkthrough cut for a property listing.', saas:'Motion design for a product launch.'};
 const deck = $('deck');
 const GROUPS = [
   ['reel', 'Talking head', 'Hook-first reels and ads for Instagram and Shorts.'],
+  ['explainer', 'Visual explainer', 'Myth-busters and science stories, animated so the idea clicks.'],
   ['realestate', 'Real estate', 'Property tours and agent reels edited to sell the space.'],
   ['saas', 'SaaS', 'Product launches and explainers in motion.']];
 let n = 0;
